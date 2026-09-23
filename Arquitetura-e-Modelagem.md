@@ -1,6 +1,6 @@
 # Arquitetura Geral e Modelagem de Dados
 
-Este documento formaliza a arquitetura técnica, a esteira de engenharia reversa e a modelagem relacional de dados para a modernização do software Horta Fácil 1.5 (projeto acadêmico original de 2009/2011 da UFLA/UFSJ, financiado por FAPEMIG, CNPq e CAPES)[cite: 7]. O objetivo é substituir a arquitetura legada desktop mono-usuário por uma solução web desacoplada, responsiva, auditável e conteinerizada[cite: 7].
+Este documento formaliza a arquitetura técnica, a esteira de engenharia reversa e a modelagem relacional de dados para a modernização do software Horta Fácil 1.5 (projeto acadêmico original de 2009/2011 da UFLA/UFSJ, financiado por FAPEMIG, CNPq e CAPES). O objetivo é substituir a arquitetura legada desktop mono-usuário por uma solução web desacoplada, responsiva, auditável e conteinerizada.
 
 ## 1. Visão Geral da Arquitetura do Sistema
 A nova solução adota uma arquitetura em Três Camadas Desacopladas (Client-Server / API-First), garantindo independência de tecnologias entre a interface de usuário, o motor agronômico de cálculo e o armazenamento relacional[cite: 7].
@@ -44,3 +44,64 @@ O serviço de dimensionamento semanal contínuo (*Escalonamento Service*) traduz
 7.  **Área Total Ocupada (m²):**
     $$Area\_Total = Total\_Canteiros \times (largura\_padrao\_m \times comprimento\_padrao\_m)$$
 [cite: 7]
+
+## 4. Modelo Relacional de Dados
+O diagrama entidade-relacionamento abaixo formaliza a estrutura relacional normalizada (3FN) que substitui os arquivos binários TopSpeed (.TPS) do sistema legado. As três entidades principais — **HORTAS**, **MODELOS_CULTIVO** e **PLANEJAMENTOS** — refletem o de-para descrito na Seção 2.
+
+### 4.1. Tabela `HORTAS`
+Registro das unidades produtivas com dimensões padrão dos canteiros.
+
+| Tipo | Coluna | Chave | Descrição |
+| :--- | :--- | :--- | :--- |
+| `int` | `id` | PK | Identificador único da horta |
+| `string` | `nome` | | Nome da horta/área |
+| `numeric` | `largura_padrao_m` | | Largura do canteiro (ex: 1.0m) |
+| `numeric` | `comprimento_padrao_m` | | Comprimento do canteiro (ex: 10.0m) |
+| `text` | `observacoes` | | Observações gerais |
+| `timestamp` | `criado_em` | | Data de criação do registro |
+
+### 4.2. Tabela `MODELOS_CULTIVO`
+Catálogo oficial de parâmetros agronômicos de referência para dimensionamento.
+
+| Tipo | Coluna | Chave | Descrição |
+| :--- | :--- | :--- | :--- |
+| `int` | `id` | PK | Identificador único do modelo |
+| `string` | `nome_modelo` | | Abobrinha Caserta, Alface lisa… |
+| `string` | `cultura_cultivar` | | Espécie/Cultivar botânica |
+| `numeric` | `espacamento_horizontal_m` | | Distância entre linhas |
+| `numeric` | `espacamento_vertical_m` | | Distância entre plantas |
+| `numeric` | `producao_por_planta` | | Produção média |
+| `string` | `unidade_producao` | | kg, cabeças, maços |
+| `numeric` | `taxa_comercializacao` | | Fator de aproveitamento (ex: 0.8) |
+| `int` | `semanas_sementeira` | | Ciclo em sementeira |
+| `int` | `semanas_desenvolvimento` | | Ciclo no canteiro |
+| `int` | `semanas_colheita` | | Período colheita ativa |
+| `int` | `semanas_limpeza` | | Tempo de pousio/limpeza |
+
+### 4.3. Tabela `PLANEJAMENTOS`
+Mapeamento operacional da colheita contínua: metas semanais, cálculos de canteiros e cronograma.
+
+| Tipo | Coluna | Chave | Descrição |
+| :--- | :--- | :--- | :--- |
+| `int` | `id` | PK | Identificador único do planejamento |
+| `int` | `horta_id` | FK | Chave para HORTAS |
+| `int` | `modelo_id` | FK | Chave para MODELOS_CULTIVO |
+| `numeric` | `demanda_semanal_unidades` | | Meta de colheita/semana |
+| `date` | `data_inicio_semeadura` | | Início do ciclo |
+| `numeric` | `canteiros_semanais` | | Canteiros a semear por semana |
+| `numeric` | `total_canteiros` | | Total de canteiros contínuos |
+| `numeric` | `area_total_m2` | | Área total em m² |
+| `numeric` | `lamina_agua_diaria_mm` | | Demanda hídrica (ex: 5mm) |
+| `string` | `status` | | ATIVO / CONCLUIDO |
+| `timestamp` | `criado_em` | | Data de criação do registro |
+
+### 4.4. Relacionamentos
+
+```
+HORTAS (1) ──── possui ────> (N) PLANEJAMENTOS
+MODELOS_CULTIVO (1) ── utilizado em ──> (N) PLANEJAMENTOS
+```
+
+- Uma **HORTA** possui zero ou mais **PLANEJAMENTOS** (`horta_id` FK).
+- Um **MODELO DE CULTIVO** é utilizado em zero ou mais **PLANEJAMENTOS** (`modelo_id` FK).
+- Cada **PLANEJAMENTO** pertence a exatamente uma **HORTA** e referencia exatamente um **MODELO DE CULTIVO**.
