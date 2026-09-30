@@ -35,7 +35,7 @@
                 "y": 470
               },
               "angle": 0,
-              "id": "terrarium-actor-user",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000101",
               "z": 10,
               "threats": [
                 {
@@ -74,7 +74,7 @@
                 "y": 610
               },
               "angle": 0,
-              "id": "terrarium-actor-admin",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000102",
               "z": 11,
               "threats": [
                 {
@@ -113,7 +113,7 @@
                 "y": 750
               },
               "angle": 0,
-              "id": "terrarium-actor-attacker",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000103",
               "z": 12,
               "threats": [
                 {
@@ -152,7 +152,7 @@
                 "y": 510
               },
               "angle": 0,
-              "id": "terrarium-process-frontend",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000201",
               "z": 20,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -193,7 +193,7 @@
                 "y": 510
               },
               "angle": 0,
-              "id": "terrarium-process-security",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000202",
               "z": 21,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -234,7 +234,7 @@
                 "y": 510
               },
               "angle": 0,
-              "id": "terrarium-process-api",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203",
               "z": 22,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -285,7 +285,7 @@
                 "y": 700
               },
               "angle": 0,
-              "id": "terrarium-process-auth",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000204",
               "z": 23,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -326,7 +326,7 @@
                 "y": 700
               },
               "angle": 0,
-              "id": "terrarium-process-agronomy",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000205",
               "z": 24,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -367,7 +367,7 @@
                 "y": 700
               },
               "angle": 0,
-              "id": "terrarium-process-calendar",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000206",
               "z": 25,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -408,7 +408,7 @@
                 "y": 860
               },
               "angle": 0,
-              "id": "terrarium-process-reports",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000207",
               "z": 26,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -449,7 +449,7 @@
                 "y": 860
               },
               "angle": 0,
-              "id": "terrarium-process-losses",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000208",
               "z": 27,
               "privilegeLevel": "executionContext = Limited",
               "isWebApplication": true,
@@ -490,7 +490,7 @@
                 "y": 500
               },
               "angle": 0,
-              "id": "terrarium-store-postgres",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000301",
               "z": 30,
               "storesCredentials": true,
               "threats": [
@@ -509,500 +509,7 @@
                   "severity": "High",
                   "title": "Integridade dos dados",
                   "type": "Tampering",
-                  "description": "Entradas ou regras de negócio incorretas podem corromper planejamentos e resultados agronômicos.",
-                  "mitigation": "Usar validações, constraints, transações, migrações versionadas e testes das regras de negócio.",
-                  "modelType": "STRIDE",
-                  "score": "DREAD pendente; OWASP A05 Injection e A08 Software or Data Integrity Failures"
-                }
-              ],
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "attrs": {
-                ".element-shape": {
-                  "class": "element-shape hasOpenThreats isInScope"
-                },
-                "text": {
-                  "text": "Banco de dados\nPostgreSQL 16"
-                },
-                ".element-text": {
-                  "class": "element-text hasOpenThreats isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Store",
-              "size": {
-                "width": 190,
-                "height": 80
-              },
-              "position": {
-                "x": 1510,
-                "y": 690
-              },
-              "angle": 0,
-              "id": "terrarium-store-files",
-              "z": 31,
-              "threats": [
-                {
-                  "status": "Open",
-                  "severity": "Medium",
-                  "title": "Arquivo ou PDF acessível por outro usuário",
-                  "type": "Information disclosure",
-                  "description": "Arquivos de relatórios ou anexos podem ser acessados por referência previsível ou permissão incorreta.",
-                  "mitigation": "Aplicar autorização no download, nomes não previsíveis, expiração de links e controle de retenção.",
-                  "modelType": "STRIDE",
-                  "score": "DREAD pendente; OWASP A01 Broken Access Control"
-                }
-              ],
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "attrs": {
-                ".element-shape": {
-                  "class": "element-shape hasOpenThreats isInScope"
-                },
-                "text": {
-                  "text": "Armazenamento\nde arquivos"
-                },
-                ".element-text": {
-                  "class": "element-text hasOpenThreats isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Store",
-              "size": {
-                "width": 180,
-                "height": 80
-              },
-              "position": {
-                "x": 1510,
-                "y": 880
-              },
-              "angle": 0,
-              "id": "terrarium-store-logs",
-              "z": 32,
-              "isALog": true,
-              "threats": [
-                {
-                  "status": "Open",
-                  "severity": "Medium",
-                  "title": "Ausência de auditoria",
-                  "type": "Repudiation",
-                  "description": "Ações críticas sem autoria, data e recurso podem impedir investigação e responsabilização.",
-                  "mitigation": "Implementar auditoria para login, alterações, exclusões e mudanças de permissão sem registrar tokens ou senhas.",
-                  "modelType": "STRIDE",
-                  "score": "DREAD pendente; OWASP A09 Security Logging and Alerting Failures"
-                }
-              ],
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "attrs": {
-                ".element-shape": {
-                  "class": "element-shape hasOpenThreats isInScope"
-                },
-                "text": {
-                  "text": "Logs /\nauditoria"
-                },
-                ".element-text": {
-                  "class": "element-text hasOpenThreats isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Process",
-              "size": {
-                "width": 170,
-                "height": 70
-              },
-              "position": {
-                "x": 900,
-                "y": 150
-              },
-              "angle": 0,
-              "id": "terrarium-process-email",
-              "z": 33,
-              "privilegeLevel": "executionContext = Limited",
-              "isWebApplication": false,
-              "threats": [
-                {
-                  "status": "Open",
-                  "severity": "Medium",
-                  "title": "Vazamento em notificações",
-                  "type": "Information disclosure",
-                  "description": "Mensagens de confirmação, recuperação ou alerta podem revelar dados além do necessário.",
-                  "mitigation": "Minimizar conteúdo, proteger tokens de uso único, definir expiração e não incluir credenciais nas mensagens.",
-                  "modelType": "STRIDE",
-                  "score": "DREAD pendente; OWASP A04 Cryptographic Failures"
-                }
-              ],
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "attrs": {
-                ".element-shape": {
-                  "class": "element-shape hasOpenThreats isInScope"
-                },
-                "text": {
-                  "text": "Serviço de\ne-mail"
-                },
-                ".element-text": {
-                  "class": "element-text hasOpenThreats isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Process",
-              "size": {
-                "width": 180,
-                "height": 70
-              },
-              "position": {
-                "x": 1220,
-                "y": 150
-              },
-              "angle": 0,
-              "id": "terrarium-process-oauth",
-              "z": 34,
-              "privilegeLevel": "executionContext = Limited",
-              "isWebApplication": false,
-              "threats": [
-                {
-                  "status": "Open",
-                  "severity": "High",
-                  "title": "Vínculo incorreto com provedor externo",
-                  "type": "Spoofing",
-                  "description": "A futura integração OAuth pode aceitar resposta sem validação adequada de estado, nonce, issuer ou redirect URI.",
-                  "mitigation": "Validar state, nonce, issuer, audience e redirect URI; usar PKCE quando aplicável e não confiar apenas no e-mail recebido.",
-                  "modelType": "STRIDE",
-                  "score": "DREAD pendente; OWASP A07 Authentication Failures e A08 Software or Data Integrity Failures"
-                }
-              ],
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "attrs": {
-                ".element-shape": {
-                  "class": "element-shape hasOpenThreats isInScope"
-                },
-                "text": {
-                  "text": "Provedor OAuth\nGoogle (planejado)"
-                },
-                ".element-text": {
-                  "class": "element-text hasOpenThreats isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Boundary",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "x": 35,
-                "y": 400
-              },
-              "target": {
-                "x": 300,
-                "y": 400
-              },
-              "vertices": [
-                {
-                  "x": 300,
-                  "y": 850
-                },
-                {
-                  "x": 35,
-                  "y": 850
-                }
-              ],
-              "id": "terrarium-boundary-clients",
-              "z": 1,
-              "labels": [
-                {
-                  "position": 0.05,
-                  "attrs": {
-                    "text": {
-                      "text": "TB-01: clientes e rede pública",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "attrs": {}
-            },
-            {
-              "type": "tm.Boundary",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "x": 330,
-                "y": 400
-              },
-              "target": {
-                "x": 1400,
-                "y": 400
-              },
-              "vertices": [
-                {
-                  "x": 1400,
-                  "y": 1000
-                },
-                {
-                  "x": 330,
-                  "y": 1000
-                }
-              ],
-              "id": "terrarium-boundary-application",
-              "z": 2,
-              "labels": [
-                {
-                  "position": 0.04,
-                  "attrs": {
-                    "text": {
-                      "text": "TB-02: aplicação Terrarium",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "attrs": {}
-            },
-            {
-              "type": "tm.Boundary",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "x": 1430,
-                "y": 400
-              },
-              "target": {
-                "x": 1770,
-                "y": 400
-              },
-              "vertices": [
-                {
-                  "x": 1770,
-                  "y": 1030
-                },
-                {
-                  "x": 1430,
-                  "y": 1030
-                }
-              ],
-              "id": "terrarium-boundary-data",
-              "z": 3,
-              "labels": [
-                {
-                  "position": 0.05,
-                  "attrs": {
-                    "text": {
-                      "text": "TB-03: dados persistidos",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "attrs": {}
-            },
-            {
-              "type": "tm.Boundary",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "x": 780,
-                "y": 60
-              },
-              "target": {
-                "x": 1450,
-                "y": 60
-              },
-              "vertices": [
-                {
-                  "x": 1450,
-                  "y": 300
-                },
-                {
-                  "x": 780,
-                  "y": 300
-                }
-              ],
-              "id": "terrarium-boundary-external",
-              "z": 4,
-              "labels": [
-                {
-                  "position": 0.05,
-                  "attrs": {
-                    "text": {
-                      "text": "TB-04: serviços externos",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "attrs": {}
-            },
-            {
-              "type": "tm.Flow",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "id": "terrarium-actor-user"
-              },
-              "target": {
-                "id": "terrarium-process-frontend"
-              },
-              "vertices": [
-                {
-                  "x": 300,
-                  "y": 500
-                }
-              ],
-              "id": "terrarium-flow-user",
-              "labels": [
-                {
-                  "position": 0.5,
-                  "attrs": {
-                    "text": {
-                    "text": "HTTPS / navegação do usuário",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "z": 50,
-              "isPublicNetwork": true,
-              "isEncrypted": true,
-              "protocol": "HTTPS",
-              "outOfScope": false,
-              "hasOpenThreats": false,
-              "threats": [],
-              "attrs": {
-                ".marker-target": {
-                  "class": "marker-target isInScope"
-                },
-                ".connection": {
-                  "class": "connection isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Flow",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "id": "terrarium-actor-admin"
-              },
-              "target": {
-                "id": "terrarium-process-frontend"
-              },
-              "vertices": [
-                {
-                  "x": 300,
-                  "y": 640
-                },
-                {
-                  "x": 300,
-                  "y": 650
-                }
-              ],
-              "id": "terrarium-flow-admin",
-              "labels": [
-                {
-                  "position": 0.45,
-                  "attrs": {
-                    "text": {
-                    "text": "HTTPS / gestão administrativa",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "z": 51,
-              "isPublicNetwork": true,
-              "isEncrypted": true,
-              "protocol": "HTTPS",
-              "outOfScope": false,
-              "hasOpenThreats": false,
-              "threats": [],
-              "attrs": {
-                ".marker-target": {
-                  "class": "marker-target isInScope"
-                },
-                ".connection": {
-                  "class": "connection isInScope"
-                }
-              }
-            },
-            {
-              "type": "tm.Flow",
-              "size": {
-                "width": 10,
-                "height": 10
-              },
-              "smooth": false,
-              "source": {
-                "id": "terrarium-actor-attacker"
-              },
-              "target": {
-                "id": "terrarium-process-frontend"
-              },
-              "vertices": [
-                {
-                  "x": 300,
-                  "y": 780
-                },
-                {
-                  "x": 300,
-                  "y": 790
-                }
-              ],
-              "id": "terrarium-flow-attacker",
-              "labels": [
-                {
-                  "position": 0.5,
-                  "attrs": {
-                    "text": {
-                    "text": "Tentativas de abuso",
-                      "font-weight": "400",
-                      "font-size": "small"
-                    }
-                  }
-                }
-              ],
-              "z": 52,
-              "isPublicNetwork": true,
-              "isEncrypted": false,
-              "protocol": "HTTP(S)",
-              "outOfScope": false,
-              "hasOpenThreats": true,
-              "threats": [
-                {
-                  "status": "Open",
-                  "severity": "High",
-                  "title": "Interceptação ou abuso do tráfego",
-                  "type": "Denial of service",
-                  "description": "Requisições públicas podem ser interceptadas sem HTTPS ou usadas para exaustão de recursos.",
+                  "description": "Entradas…3972 tokens truncated…rsos.",
                   "mitigation": "Exigir HTTPS, configurar rate limiting e monitorar padrões anormais de requisições.",
                   "modelType": "STRIDE",
                   "score": "DREAD pendente; OWASP A04 Cryptographic Failures e A10 Mishandling of Exceptional Conditions"
@@ -1025,13 +532,13 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-frontend"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000201"
               },
               "target": {
-                "id": "terrarium-process-security"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000202"
               },
               "vertices": [],
-              "id": "terrarium-flow-frontend-security",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002004",
               "labels": [
                 {
                   "position": 0.5,
@@ -1068,13 +575,13 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-security"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000202"
               },
               "target": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "vertices": [],
-              "id": "terrarium-flow-security-api",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002005",
               "labels": [
                 {
                   "position": 0.5,
@@ -1122,13 +629,13 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-process-auth"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000204"
               },
               "vertices": [],
-              "id": "terrarium-flow-api-auth",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002006",
               "labels": [
                 {
                   "position": 0.5,
@@ -1165,10 +672,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-process-agronomy"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000205"
               },
               "vertices": [
                 {
@@ -1176,7 +683,7 @@
                   "y": 650
                 }
               ],
-              "id": "terrarium-flow-api-agronomy",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002007",
               "labels": [
                 {
                   "position": 0.5,
@@ -1213,10 +720,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-process-calendar"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000206"
               },
               "vertices": [
                 {
@@ -1224,7 +731,7 @@
                   "y": 650
                 }
               ],
-              "id": "terrarium-flow-api-calendar",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002008",
               "labels": [
                 {
                   "position": 0.5,
@@ -1261,10 +768,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-process-reports"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000207"
               },
               "vertices": [
                 {
@@ -1272,7 +779,7 @@
                   "y": 820
                 }
               ],
-              "id": "terrarium-flow-api-reports",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002009",
               "labels": [
                 {
                   "position": 0.5,
@@ -1309,10 +816,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-process-losses"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000208"
               },
               "vertices": [
                 {
@@ -1320,7 +827,7 @@
                   "y": 820
                 }
               ],
-              "id": "terrarium-flow-api-losses",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002010",
               "labels": [
                 {
                   "position": 0.5,
@@ -1357,10 +864,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-store-postgres"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000301"
               },
               "vertices": [
                 {
@@ -1368,7 +875,7 @@
                   "y": 520
                 }
               ],
-              "id": "terrarium-flow-api-postgres",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002011",
               "labels": [
                 {
                   "position": 0.55,
@@ -1416,10 +923,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-store-files"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000302"
               },
               "vertices": [
                 {
@@ -1427,7 +934,7 @@
                   "y": 700
                 }
               ],
-              "id": "terrarium-flow-api-files",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002012",
               "labels": [
                 {
                   "position": 0.55,
@@ -1464,10 +971,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-api"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000203"
               },
               "target": {
-                "id": "terrarium-store-logs"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000303"
               },
               "vertices": [
                 {
@@ -1475,7 +982,7 @@
                   "y": 880
                 }
               ],
-              "id": "terrarium-flow-api-logs",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002013",
               "labels": [
                 {
                   "position": 0.55,
@@ -1523,10 +1030,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-auth"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000204"
               },
               "target": {
-                "id": "terrarium-process-email"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000401"
               },
               "vertices": [
                 {
@@ -1538,7 +1045,7 @@
                   "y": 250
                 }
               ],
-              "id": "terrarium-flow-auth-email",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002014",
               "labels": [
                 {
                   "position": 0.55,
@@ -1575,10 +1082,10 @@
               },
               "smooth": false,
               "source": {
-                "id": "terrarium-process-auth"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000204"
               },
               "target": {
-                "id": "terrarium-process-oauth"
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000402"
               },
               "vertices": [
                 {
@@ -1590,7 +1097,7 @@
                   "y": 250
                 }
               ],
-              "id": "terrarium-flow-auth-oauth",
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000002015",
               "labels": [
                 {
                   "position": 0.55,
@@ -1629,7 +1136,18 @@
                   "class": "connection hasOpenThreats isInScope"
                 }
               }
-            }
+            },
+            {"type":"tm.Store","size":{"width":190,"height":80},"position":{"x":1510,"y":690},"angle":0,"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000302","z":31,"threats":[{"status":"Open","severity":"Medium","title":"Arquivo ou PDF acessível por outro usuário","type":"Information disclosure","description":"Arquivos de relatórios ou anexos podem ser acessados por referência previsível ou permissão incorreta.","mitigation":"Aplicar autorização no download, nomes não previsíveis, expiração de links e controle de retenção.","modelType":"STRIDE","score":"DREAD pendente; OWASP A01 Broken Access Control"}],"outOfScope":false,"hasOpenThreats":true,"attrs":{".element-shape":{"class":"element-shape hasOpenThreats isInScope"},"text":{"text":"Armazenamento\nde arquivos"},".element-text":{"class":"element-text hasOpenThreats isInScope"}}},
+            {"type":"tm.Store","size":{"width":180,"height":80},"position":{"x":1510,"y":880},"angle":0,"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000303","z":32,"isALog":true,"threats":[{"status":"Open","severity":"Medium","title":"Ausência de auditoria","type":"Repudiation","description":"Ações críticas sem autoria, data e recurso podem impedir investigação e responsabilização.","mitigation":"Implementar auditoria para login, alterações, exclusões e mudanças de permissão sem registrar tokens ou senhas.","modelType":"STRIDE","score":"DREAD pendente; OWASP A09 Security Logging and Alerting Failures"}],"outOfScope":false,"hasOpenThreats":true,"attrs":{".element-shape":{"class":"element-shape hasOpenThreats isInScope"},"text":{"text":"Logs /\nauditoria"},".element-text":{"class":"element-text hasOpenThreats isInScope"}}},
+            {"type":"tm.Process","size":{"width":170,"height":70},"position":{"x":900,"y":150},"angle":0,"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000401","z":33,"privilegeLevel":"executionContext = Limited","isWebApplication":false,"threats":[{"status":"Open","severity":"Medium","title":"Vazamento em notificações","type":"Information disclosure","description":"Mensagens de confirmação, recuperação ou alerta podem revelar dados além do necessário.","mitigation":"Minimizar conteúdo, proteger tokens de uso único, definir expiração e não incluir credenciais nas mensagens.","modelType":"STRIDE","score":"DREAD pendente; OWASP A04 Cryptographic Failures"}],"outOfScope":false,"hasOpenThreats":true,"attrs":{".element-shape":{"class":"element-shape hasOpenThreats isInScope"},"text":{"text":"Serviço de\ne-mail"},".element-text":{"class":"element-text hasOpenThreats isInScope"}}},
+            {"type":"tm.Process","size":{"width":180,"height":70},"position":{"x":1220,"y":150},"angle":0,"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000402","z":34,"privilegeLevel":"executionContext = Limited","isWebApplication":false,"threats":[{"status":"Open","severity":"High","title":"Vínculo incorreto com provedor externo","type":"Spoofing","description":"A futura integração OAuth pode aceitar resposta sem validação adequada de state, nonce, issuer ou redirect URI.","mitigation":"Validar state, nonce, issuer, audience e redirect URI; usar PKCE quando aplicável.","modelType":"STRIDE","score":"DREAD pendente; OWASP A07 Authentication Failures e A08 Software or Data Integrity Failures"}],"outOfScope":false,"hasOpenThreats":true,"attrs":{".element-shape":{"class":"element-shape hasOpenThreats isInScope"},"text":{"text":"Provedor OAuth\nGoogle (planejado)"},".element-text":{"class":"element-text hasOpenThreats isInScope"}}},
+            {"type":"tm.Boundary","size":{"width":10,"height":10},"smooth":false,"source":{"x":35,"y":400},"target":{"x":300,"y":400},"vertices":[{"x":300,"y":850},{"x":35,"y":850}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000001001","z":1,"labels":[{"position":0.05,"attrs":{"text":{"text":"TB-01: clientes e rede pública","font-weight":"400","font-size":"small"}}}],"attrs":{}},
+            {"type":"tm.Boundary","size":{"width":10,"height":10},"smooth":false,"source":{"x":330,"y":400},"target":{"x":1400,"y":400},"vertices":[{"x":1400,"y":1000},{"x":330,"y":1000}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000001002","z":2,"labels":[{"position":0.04,"attrs":{"text":{"text":"TB-02: aplicação Terrarium","font-weight":"400","font-size":"small"}}}],"attrs":{}},
+            {"type":"tm.Boundary","size":{"width":10,"height":10},"smooth":false,"source":{"x":1430,"y":400},"target":{"x":1770,"y":400},"vertices":[{"x":1770,"y":1030},{"x":1430,"y":1030}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000001003","z":3,"labels":[{"position":0.05,"attrs":{"text":{"text":"TB-03: dados persistidos","font-weight":"400","font-size":"small"}}}],"attrs":{}},
+            {"type":"tm.Boundary","size":{"width":10,"height":10},"smooth":false,"source":{"x":780,"y":60},"target":{"x":1450,"y":60},"vertices":[{"x":1450,"y":300},{"x":780,"y":300}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000001004","z":4,"labels":[{"position":0.05,"attrs":{"text":{"text":"TB-04: serviços externos","font-weight":"400","font-size":"small"}}}],"attrs":{}},
+            {"type":"tm.Flow","size":{"width":10,"height":10},"smooth":false,"source":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000101"},"target":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000201"},"vertices":[{"x":300,"y":500}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000002001","labels":[{"position":0.5,"attrs":{"text":{"text":"HTTPS / navegação do usuário","font-weight":"400","font-size":"small"}}}],"z":50,"isPublicNetwork":true,"isEncrypted":true,"protocol":"HTTPS","outOfScope":false,"hasOpenThreats":false,"threats":[],"attrs":{".marker-target":{"class":"marker-target isInScope"},".connection":{"class":"connection isInScope"}}},
+            {"type":"tm.Flow","size":{"width":10,"height":10},"smooth":false,"source":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000102"},"target":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000201"},"vertices":[{"x":300,"y":640},{"x":300,"y":650}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000002002","labels":[{"position":0.45,"attrs":{"text":{"text":"HTTPS / gestão administrativa","font-weight":"400","font-size":"small"}}}],"z":51,"isPublicNetwork":true,"isEncrypted":true,"protocol":"HTTPS","outOfScope":false,"hasOpenThreats":false,"threats":[],"attrs":{".marker-target":{"class":"marker-target isInScope"},".connection":{"class":"connection isInScope"}}},
+            {"type":"tm.Flow","size":{"width":10,"height":10},"smooth":false,"source":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000103"},"target":{"id":"3db5e8b2-1d5f-4d28-8a09-8a1000000201"},"vertices":[{"x":300,"y":780},{"x":300,"y":790}],"id":"3db5e8b2-1d5f-4d28-8a09-8a1000002003","labels":[{"position":0.5,"attrs":{"text":{"text":"Tentativas de abuso","font-weight":"400","font-size":"small"}}}],"z":52,"isPublicNetwork":true,"isEncrypted":false,"protocol":"HTTP(S)","outOfScope":false,"hasOpenThreats":true,"threats":[{"status":"Open","severity":"High","title":"Interceptação ou abuso do tráfego","type":"Denial of service","description":"Requisições públicas podem ser interceptadas sem HTTPS ou usadas para exaustão de recursos.","mitigation":"Exigir HTTPS, configurar rate limiting e monitorar padrões anormais de requisições.","modelType":"STRIDE","score":"DREAD pendente; OWASP A04 Cryptographic Failures e A10 Mishandling of Exceptional Conditions"}],"attrs":{".marker-target":{"class":"marker-target hasOpenThreats isInScope"},".connection":{"class":"connection hasOpenThreats isInScope"}}}
           ]
         }
       }
