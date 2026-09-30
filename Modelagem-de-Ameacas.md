@@ -109,6 +109,6 @@ Cada nova funcionalidade que trate autenticação, autorização, dados pessoais
 
 O modelo importável da arquitetura está disponível em:
 
-[Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais.wiki/blob/master/ThreatDragonModels/horta-facil/horta-facil-threat-model.json)
+[Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais/wiki/ThreatDragonModels/horta-facil/horta-facil-threat-model.json)
 
 O arquivo deve ser aberto no OWASP Threat Dragon 2.x. Ele representa o estado atual da arquitetura e mantém as ameaças como itens abertos até que os controles sejam implementados e validados.
