@@ -107,8 +107,10 @@ Cada nova funcionalidade que trate autenticação, autorização, dados pessoais
 
 ## 8. Modelo visual no Threat Dragon
 
-O modelo importável da arquitetura está disponível em:
+O modelo importável combina o sistema atual com as funcionalidades planejadas de motor agronômico, calendário/Kanban, relatórios, ajuste por perdas, notificações por e-mail e OAuth. Os itens planejados aparecem identificados no diagrama e não devem ser interpretados como implementados. O escopo visual não inclui offline-first.
+
+O arquivo está disponível em:
 
 [Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais/wiki/ThreatDragonModels/terrarium/terrarium-threat-model.json)
 
-O arquivo deve ser aberto no OWASP Threat Dragon 2.x. Ele representa o estado atual da arquitetura e mantém as ameaças como itens abertos até que os controles sejam implementados e validados.
+O arquivo deve ser aberto no OWASP Threat Dragon 2.x. As ameaças permanecem como itens abertos até que os controles sejam implementados e validados.
