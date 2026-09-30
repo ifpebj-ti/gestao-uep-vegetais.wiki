@@ -19,8 +19,8 @@
         "diagramType": "STRIDE",
         "id": 0,
         "size": {
-          "width": 1500,
-          "height": 920
+          "width": 1800,
+          "height": 1100
         },
         "diagramJson": {
           "cells": [
@@ -32,7 +32,7 @@
               },
               "position": {
                 "x": 70,
-                "y": 100
+                "y": 470
               },
               "angle": 0,
               "id": "terrarium-actor-user",
@@ -70,8 +70,8 @@
                 "height": 70
               },
               "position": {
-                "x": 270,
-                "y": 100
+                "x": 70,
+                "y": 610
               },
               "angle": 0,
               "id": "terrarium-actor-admin",
@@ -109,8 +109,8 @@
                 "height": 70
               },
               "position": {
-                "x": 480,
-                "y": 100
+                "x": 70,
+                "y": 750
               },
               "angle": 0,
               "id": "terrarium-actor-attacker",
@@ -148,8 +148,8 @@
                 "height": 80
               },
               "position": {
-                "x": 145,
-                "y": 300
+                "x": 380,
+                "y": 510
               },
               "angle": 0,
               "id": "terrarium-process-frontend",
@@ -189,8 +189,8 @@
                 "height": 80
               },
               "position": {
-                "x": 400,
-                "y": 300
+                "x": 650,
+                "y": 510
               },
               "angle": 0,
               "id": "terrarium-process-security",
@@ -230,8 +230,8 @@
                 "height": 80
               },
               "position": {
-                "x": 660,
-                "y": 300
+                "x": 930,
+                "y": 510
               },
               "angle": 0,
               "id": "terrarium-process-api",
@@ -281,8 +281,8 @@
                 "height": 80
               },
               "position": {
-                "x": 660,
-                "y": 430
+                "x": 650,
+                "y": 700
               },
               "angle": 0,
               "id": "terrarium-process-auth",
@@ -322,8 +322,8 @@
                 "height": 80
               },
               "position": {
-                "x": 930,
-                "y": 280
+                "x": 950,
+                "y": 700
               },
               "angle": 0,
               "id": "terrarium-process-agronomy",
@@ -363,8 +363,8 @@
                 "height": 80
               },
               "position": {
-                "x": 930,
-                "y": 410
+                "x": 1220,
+                "y": 700
               },
               "angle": 0,
               "id": "terrarium-process-calendar",
@@ -404,8 +404,8 @@
                 "height": 80
               },
               "position": {
-                "x": 930,
-                "y": 540
+                "x": 950,
+                "y": 860
               },
               "angle": 0,
               "id": "terrarium-process-reports",
@@ -445,8 +445,8 @@
                 "height": 80
               },
               "position": {
-                "x": 660,
-                "y": 570
+                "x": 1220,
+                "y": 860
               },
               "angle": 0,
               "id": "terrarium-process-losses",
@@ -486,8 +486,8 @@
                 "height": 80
               },
               "position": {
-                "x": 880,
-                "y": 730
+                "x": 1510,
+                "y": 500
               },
               "angle": 0,
               "id": "terrarium-store-postgres",
@@ -536,8 +536,8 @@
                 "height": 80
               },
               "position": {
-                "x": 1120,
-                "y": 730
+                "x": 1510,
+                "y": 690
               },
               "angle": 0,
               "id": "terrarium-store-files",
@@ -575,8 +575,8 @@
                 "height": 80
               },
               "position": {
-                "x": 1120,
-                "y": 550
+                "x": 1510,
+                "y": 880
               },
               "angle": 0,
               "id": "terrarium-store-logs",
@@ -615,8 +615,8 @@
                 "height": 70
               },
               "position": {
-                "x": 1190,
-                "y": 180
+                "x": 900,
+                "y": 150
               },
               "angle": 0,
               "id": "terrarium-process-email",
@@ -656,8 +656,8 @@
                 "height": 70
               },
               "position": {
-                "x": 1190,
-                "y": 310
+                "x": 1220,
+                "y": 150
               },
               "angle": 0,
               "id": "terrarium-process-oauth",
@@ -699,20 +699,20 @@
               "smooth": false,
               "source": {
                 "x": 35,
-                "y": 55
+                "y": 400
               },
               "target": {
-                "x": 665,
-                "y": 55
+                "x": 300,
+                "y": 400
               },
               "vertices": [
                 {
-                  "x": 665,
-                  "y": 225
+                  "x": 300,
+                  "y": 850
                 },
                 {
                   "x": 35,
-                  "y": 225
+                  "y": 850
                 }
               ],
               "id": "terrarium-boundary-clients",
@@ -722,7 +722,7 @@
                   "position": 0.05,
                   "attrs": {
                     "text": {
-                      "text": "Fronteira de confiança TB-01: clientes e rede pública",
+                      "text": "TB-01: clientes e rede pública",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -739,21 +739,21 @@
               },
               "smooth": false,
               "source": {
-                "x": 105,
-                "y": 255
+                "x": 330,
+                "y": 400
               },
               "target": {
-                "x": 1165,
-                "y": 255
+                "x": 1400,
+                "y": 400
               },
               "vertices": [
                 {
-                  "x": 1165,
-                  "y": 680
+                  "x": 1400,
+                  "y": 1000
                 },
                 {
-                  "x": 105,
-                  "y": 680
+                  "x": 330,
+                  "y": 1000
                 }
               ],
               "id": "terrarium-boundary-application",
@@ -763,7 +763,7 @@
                   "position": 0.04,
                   "attrs": {
                     "text": {
-                      "text": "Fronteira de confiança TB-02: aplicação Terrarium",
+                      "text": "TB-02: aplicação Terrarium",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -780,21 +780,21 @@
               },
               "smooth": false,
               "source": {
-                "x": 815,
-                "y": 700
+                "x": 1430,
+                "y": 400
               },
               "target": {
-                "x": 1335,
-                "y": 700
+                "x": 1770,
+                "y": 400
               },
               "vertices": [
                 {
-                  "x": 1335,
-                  "y": 875
+                  "x": 1770,
+                  "y": 1030
                 },
                 {
-                  "x": 815,
-                  "y": 875
+                  "x": 1430,
+                  "y": 1030
                 }
               ],
               "id": "terrarium-boundary-data",
@@ -804,7 +804,7 @@
                   "position": 0.05,
                   "attrs": {
                     "text": {
-                      "text": "Fronteira de confiança TB-03: dados persistidos",
+                      "text": "TB-03: dados persistidos",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -821,21 +821,21 @@
               },
               "smooth": false,
               "source": {
-                "x": 1160,
-                "y": 125
+                "x": 780,
+                "y": 60
               },
               "target": {
-                "x": 1410,
-                "y": 125
+                "x": 1450,
+                "y": 60
               },
               "vertices": [
                 {
-                  "x": 1410,
-                  "y": 470
+                  "x": 1450,
+                  "y": 300
                 },
                 {
-                  "x": 1160,
-                  "y": 470
+                  "x": 780,
+                  "y": 300
                 }
               ],
               "id": "terrarium-boundary-external",
@@ -845,7 +845,7 @@
                   "position": 0.05,
                   "attrs": {
                     "text": {
-                      "text": "Fronteira de confiança TB-04: serviços externos",
+                      "text": "TB-04: serviços externos",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -869,8 +869,8 @@
               },
               "vertices": [
                 {
-                  "x": 145,
-                  "y": 220
+                  "x": 300,
+                  "y": 500
                 }
               ],
               "id": "terrarium-flow-user",
@@ -879,7 +879,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "HTTPS / navegação",
+                    "text": "HTTPS / navegação do usuário",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -917,12 +917,12 @@
               },
               "vertices": [
                 {
-                  "x": 350,
-                  "y": 220
+                  "x": 300,
+                  "y": 640
                 },
                 {
-                  "x": 235,
-                  "y": 260
+                  "x": 300,
+                  "y": 650
                 }
               ],
               "id": "terrarium-flow-admin",
@@ -931,7 +931,7 @@
                   "position": 0.45,
                   "attrs": {
                     "text": {
-                      "text": "HTTPS / administração",
+                    "text": "HTTPS / gestão administrativa",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -969,12 +969,12 @@
               },
               "vertices": [
                 {
-                  "x": 530,
-                  "y": 235
+                  "x": 300,
+                  "y": 780
                 },
                 {
                   "x": 300,
-                  "y": 270
+                  "y": 790
                 }
               ],
               "id": "terrarium-flow-attacker",
@@ -983,7 +983,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "Tentativas / abuso",
+                    "text": "Tentativas de abuso",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1172,8 +1172,8 @@
               },
               "vertices": [
                 {
-                  "x": 875,
-                  "y": 320
+                  "x": 880,
+                  "y": 650
                 }
               ],
               "id": "terrarium-flow-api-agronomy",
@@ -1182,7 +1182,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "Dados de cultivo",
+                    "text": "Dados para cálculo agronômico",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1220,8 +1220,8 @@
               },
               "vertices": [
                 {
-                  "x": 875,
-                  "y": 450
+                  "x": 1120,
+                  "y": 650
                 }
               ],
               "id": "terrarium-flow-api-calendar",
@@ -1230,7 +1230,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "Planejamento",
+                    "text": "Calendário e tarefas",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1268,8 +1268,8 @@
               },
               "vertices": [
                 {
-                  "x": 875,
-                  "y": 580
+                  "x": 880,
+                  "y": 820
                 }
               ],
               "id": "terrarium-flow-api-reports",
@@ -1278,7 +1278,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "Relatórios",
+                    "text": "Relatórios PDF / dados",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1316,8 +1316,8 @@
               },
               "vertices": [
                 {
-                  "x": 750,
-                  "y": 520
+                  "x": 1010,
+                  "y": 820
                 }
               ],
               "id": "terrarium-flow-api-losses",
@@ -1326,7 +1326,7 @@
                   "position": 0.5,
                   "attrs": {
                     "text": {
-                      "text": "Ajustes",
+                    "text": "Registro de perdas",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1364,8 +1364,8 @@
               },
               "vertices": [
                 {
-                  "x": 760,
-                  "y": 680
+                  "x": 1320,
+                  "y": 520
                 }
               ],
               "id": "terrarium-flow-api-postgres",
@@ -1374,7 +1374,7 @@
                   "position": 0.55,
                   "attrs": {
                     "text": {
-                      "text": "JPA / SQL",
+                    "text": "JPA / SQL / dados",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1423,8 +1423,8 @@
               },
               "vertices": [
                 {
-                  "x": 1060,
-                  "y": 670
+                  "x": 1320,
+                  "y": 700
                 }
               ],
               "id": "terrarium-flow-api-files",
@@ -1433,7 +1433,7 @@
                   "position": 0.55,
                   "attrs": {
                     "text": {
-                      "text": "PDF / anexos",
+                    "text": "PDF / arquivos",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1471,8 +1471,8 @@
               },
               "vertices": [
                 {
-                  "x": 1090,
-                  "y": 525
+                  "x": 1320,
+                  "y": 880
                 }
               ],
               "id": "terrarium-flow-api-logs",
@@ -1481,7 +1481,7 @@
                   "position": 0.55,
                   "attrs": {
                     "text": {
-                      "text": "Eventos",
+                    "text": "Eventos de auditoria",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1530,12 +1530,12 @@
               },
               "vertices": [
                 {
-                  "x": 1120,
-                  "y": 455
+                  "x": 800,
+                  "y": 430
                 },
                 {
-                  "x": 1120,
-                  "y": 215
+                  "x": 800,
+                  "y": 250
                 }
               ],
               "id": "terrarium-flow-auth-email",
@@ -1544,7 +1544,7 @@
                   "position": 0.55,
                   "attrs": {
                     "text": {
-                      "text": "SMTP / alertas",
+                    "text": "SMTP / confirmação e alertas",
                       "font-weight": "400",
                       "font-size": "small"
                     }
@@ -1582,12 +1582,12 @@
               },
               "vertices": [
                 {
-                  "x": 1010,
-                  "y": 465
+                  "x": 820,
+                  "y": 430
                 },
                 {
                   "x": 1160,
-                  "y": 345
+                  "y": 250
                 }
               ],
               "id": "terrarium-flow-auth-oauth",
@@ -1596,7 +1596,7 @@
                   "position": 0.55,
                   "attrs": {
                     "text": {
-                      "text": "OAuth 2.0 (planejado)",
+                      "text": "OAuth 2.0 / login social (planejado)",
                       "font-weight": "400",
                       "font-size": "small"
                     }

@@ -114,3 +114,15 @@ O arquivo está disponível em:
 [Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais/wiki/ThreatDragonModels/terrarium/terrarium-threat-model.json)
 
 O arquivo deve ser aberto no OWASP Threat Dragon 2.x. As ameaças permanecem como itens abertos até que os controles sejam implementados e validados.
+
+### 8.1. Como ler o diagrama
+
+| Região | Elementos representados | Interpretação |
+| :--- | :--- | :--- |
+| Esquerda | Usuário, administrador/técnico e atacante externo | Atores que iniciam ou tentam explorar os fluxos públicos. |
+| Centro | Frontend/Nginx, middleware, API e autenticação | Caminho principal de entrada, validação e processamento. |
+| Centro inferior | Motor agronômico, calendário/Kanban, relatórios e ajuste por perdas | Funcionalidades planejadas; devem ser tratadas como futuras até haver implementação e evidência. |
+| Direita | PostgreSQL, arquivos e logs/auditoria | Persistência, documentos gerados e rastreabilidade operacional. |
+| Parte superior | E-mail e provedor OAuth/Google | Integrações externas; OAuth está explicitamente marcado como planejado. |
+
+As setas identificam o protocolo ou o objetivo do fluxo. As linhas vermelhas e os elementos sinalizados pelo Threat Dragon indicam ameaças ainda abertas, não necessariamente vulnerabilidades já confirmadas.
