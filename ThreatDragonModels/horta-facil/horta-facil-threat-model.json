@@ -1,0 +1,567 @@
+{
+  "summary": {
+    "title": "Horta Fácil — Threat Model",
+    "owner": "Equipe Horta Fácil",
+    "description": "Modelo de ameaças da arquitetura atual do Horta Fácil, com STRIDE, DREAD e referências ao OWASP Top 10:2025.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Equipe Horta Fácil"
+      }
+    ],
+    "reviewer": "Equipe Horta Fácil",
+    "diagrams": [
+      {
+        "title": "Fluxo principal da aplicação",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "diagramType": "STRIDE",
+        "id": 0,
+        "size": {
+          "width": 1100,
+          "height": 700
+        },
+        "diagramJson": {
+          "cells": [
+            {
+              "type": "tm.Actor",
+              "size": {
+                "width": 160,
+                "height": 80
+              },
+              "position": {
+                "x": 35,
+                "y": 270
+              },
+              "angle": 0,
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000001",
+              "z": 1,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Uso indevido de credenciais",
+                  "type": "Spoofing",
+                  "description": "Um atacante pode utilizar credenciais roubadas para acessar hortas e planejamentos de outro usuário.",
+                  "mitigation": "Aplicar expiração e revogação de tokens, limitar tentativas de login, exigir HTTPS e oferecer recuperação segura de conta.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A07 Authentication Failures"
+                }
+              ],
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "attrs": {
+                ".element-shape": {
+                  "class": "element-shape hasOpenThreats isInScope"
+                },
+                "text": {
+                  "text": "Usuário"
+                },
+                ".undefined": {
+                  "class": "undefinedhasOpenThreats isInScope"
+                },
+                ".element-text": {
+                  "class": "element-text hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Process",
+              "size": {
+                "width": 180,
+                "height": 100
+              },
+              "position": {
+                "x": 260,
+                "y": 260
+              },
+              "angle": 0,
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000002",
+              "z": 2,
+              "privilegeLevel": "executionContext = Limited",
+              "isWebApplication": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Configuração insegura do frontend",
+                  "type": "Information disclosure",
+                  "description": "Configurações incorretas do Nginx, CORS ou cache podem expor arquivos, tokens ou informações internas.",
+                  "mitigation": "Manter arquivos ocultos bloqueados, configurar headers de segurança, limitar CORS e não armazenar segredos no frontend.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A02 Security Misconfiguration"
+                }
+              ],
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "attrs": {
+                ".element-shape": {
+                  "class": "element-shape hasOpenThreats isInScope"
+                },
+                "text": {
+                  "text": "Frontend / Nginx"
+                },
+                "#element-shape": {
+                  "class": ""
+                },
+                ".undefined": {
+                  "class": "undefinedhasOpenThreats isInScope"
+                },
+                ".element-text": {
+                  "class": "element-text hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Process",
+              "size": {
+                "width": 190,
+                "height": 110
+              },
+              "position": {
+                "x": 520,
+                "y": 255
+              },
+              "angle": 0,
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000003",
+              "z": 3,
+              "privilegeLevel": "executionContext = Limited",
+              "isWebApplication": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Critical",
+                  "title": "Acesso indevido a recursos",
+                  "type": "Elevation of privilege",
+                  "description": "A API pode aceitar IDs ou papéis controlados pelo cliente e permitir acesso a recursos de outro usuário ou privilégios administrativos.",
+                  "mitigation": "Aplicar autorização no backend por recurso, validar propriedade da horta, remover o papel do cadastro público e testar cenários IDOR/BOLA.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A01 Broken Access Control"
+                },
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Falhas de autenticação",
+                  "type": "Spoofing",
+                  "description": "Login sem limitação de tentativas, recuperação de senha ou MFA pode facilitar tomada de contas.",
+                  "mitigation": "Implementar rate limiting, recuperação segura, confirmação de e-mail, MFA quando aplicável e revogação de tokens.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A07 Authentication Failures"
+                },
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Tratamento inseguro de exceções",
+                  "type": "Information disclosure",
+                  "description": "Exceções não tratadas ou respostas verbosas podem revelar detalhes internos da API.",
+                  "mitigation": "Adicionar tratamento global de erros, respostas genéricas e logs internos sem senhas, tokens ou dados pessoais.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A10 Mishandling of Exceptional Conditions"
+                }
+              ],
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "attrs": {
+                ".element-shape": {
+                  "class": "element-shape hasOpenThreats isInScope"
+                },
+                "text": {
+                  "text": "API Spring Boot"
+                },
+                "#element-shape": {
+                  "class": ""
+                },
+                ".undefined": {
+                  "class": "undefinedhasOpenThreats isInScope"
+                },
+                ".element-text": {
+                  "class": "element-text hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Store",
+              "size": {
+                "width": 190,
+                "height": 100
+              },
+              "position": {
+                "x": 805,
+                "y": 245
+              },
+              "angle": 0,
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000004",
+              "z": 4,
+              "storesCredentials": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Critical",
+                  "title": "Exposição ou adulteração do banco",
+                  "type": "Information disclosure",
+                  "description": "Credenciais, dados pessoais e planejamentos podem ser expostos ou adulterados se o banco, volume ou permissões forem comprometidos.",
+                  "mitigation": "Restringir a rede e as portas, usar credenciais fortes, aplicar menor privilégio, proteger backups e auditar acessos.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A02 Security Misconfiguration e A04 Cryptographic Failures"
+                },
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Integridade dos dados",
+                  "type": "Tampering",
+                  "description": "Entradas ou regras de negócio incorretas podem corromper planejamentos e resultados agronômicos.",
+                  "mitigation": "Usar validações, constraints, transações, migrações versionadas e testes das regras de negócio.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A05 Injection e A08 Software or Data Integrity Failures"
+                }
+              ],
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "attrs": {
+                ".element-shape": {
+                  "class": "element-shape hasOpenThreats isInScope"
+                },
+                "text": {
+                  "text": "PostgreSQL 16"
+                },
+                "#element-shape": {
+                  "class": ""
+                },
+                ".undefined": {
+                  "class": "undefinedhasOpenThreats isInScope"
+                },
+                ".element-text": {
+                  "class": "element-text hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Store",
+              "size": {
+                "width": 190,
+                "height": 100
+              },
+              "position": {
+                "x": 805,
+                "y": 455
+              },
+              "angle": 0,
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000005",
+              "z": 5,
+              "isALog": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Ausência de auditoria",
+                  "type": "Repudiation",
+                  "description": "Ações críticas sem autoria, data e recurso podem impedir investigação e responsabilização.",
+                  "mitigation": "Implementar auditoria para login, alterações, exclusões e mudanças de permissão sem registrar tokens ou senhas.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A09 Security Logging and Alerting Failures"
+                }
+              ],
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "attrs": {
+                ".element-shape": {
+                  "class": "element-shape hasOpenThreats isInScope"
+                },
+                "text": {
+                  "text": "Logs / Auditoria"
+                },
+                "#element-shape": {
+                  "class": ""
+                },
+                ".undefined": {
+                  "class": "undefinedhasOpenThreats isInScope"
+                },
+                ".element-text": {
+                  "class": "element-text hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Boundary",
+              "size": {
+                "width": 10,
+                "height": 10
+              },
+              "smooth": true,
+              "source": {
+                "x": 470,
+                "y": 160
+              },
+              "target": {
+                "x": 1035,
+                "y": 610
+              },
+              "vertices": [
+                {
+                  "x": 1035,
+                  "y": 160
+                },
+                {
+                  "x": 470,
+                  "y": 610
+                }
+              ],
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000006",
+              "z": 6,
+              "labels": [
+                {
+                  "position": 0.08,
+                  "attrs": {
+                    "text": {
+                      "text": "Limite de confiança: rede e serviços da aplicação",
+                      "font-weight": "400",
+                      "font-size": "small"
+                    }
+                  }
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "type": "tm.Flow",
+              "size": {
+                "width": 10,
+                "height": 10
+              },
+              "smooth": true,
+              "source": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000001"
+              },
+              "target": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000002"
+              },
+              "vertices": [
+                {
+                  "x": 220,
+                  "y": 310
+                }
+              ],
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000011",
+              "labels": [
+                {
+                  "position": 0.5,
+                  "attrs": {
+                    "text": {
+                      "text": "HTTPS / navegador",
+                      "font-weight": "400",
+                      "font-size": "small"
+                    }
+                  }
+                }
+              ],
+              "z": 10,
+              "isPublicNetwork": true,
+              "isEncrypted": false,
+              "protocol": "HTTP(S)",
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Interceptação do tráfego",
+                  "type": "Information disclosure",
+                  "description": "Em ambiente sem HTTPS, credenciais e tokens podem ser interceptados.",
+                  "mitigation": "Exigir HTTPS fora do ambiente local e configurar cookies/headers de segurança quando aplicável.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A04 Cryptographic Failures"
+                }
+              ],
+              "attrs": {
+                ".marker-target": {
+                  "class": "marker-target hasOpenThreats isInScope"
+                },
+                ".connection": {
+                  "class": "connection hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Flow",
+              "size": {
+                "width": 10,
+                "height": 10
+              },
+              "smooth": true,
+              "source": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000002"
+              },
+              "target": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000003"
+              },
+              "vertices": [
+                {
+                  "x": 470,
+                  "y": 310
+                }
+              ],
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000012",
+              "labels": [
+                {
+                  "position": 0.5,
+                  "attrs": {
+                    "text": {
+                      "text": "API REST / JSON / Bearer JWT",
+                      "font-weight": "400",
+                      "font-size": "small"
+                    }
+                  }
+                }
+              ],
+              "z": 11,
+              "isPublicNetwork": false,
+              "isEncrypted": false,
+              "protocol": "HTTP(S)",
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Payload ou token adulterado",
+                  "type": "Tampering",
+                  "description": "Payloads e tokens enviados pelo navegador podem ser alterados ou conter entradas maliciosas.",
+                  "mitigation": "Validar DTOs, verificar assinatura e expiração do JWT, aplicar autorização no backend e limitar payloads.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A01 Broken Access Control e A05 Injection"
+                }
+              ],
+              "attrs": {
+                ".marker-target": {
+                  "class": "marker-target hasOpenThreats isInScope"
+                },
+                ".connection": {
+                  "class": "connection hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Flow",
+              "size": {
+                "width": 10,
+                "height": 10
+              },
+              "smooth": true,
+              "source": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000003"
+              },
+              "target": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000004"
+              },
+              "vertices": [
+                {
+                  "x": 760,
+                  "y": 310
+                }
+              ],
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000013",
+              "labels": [
+                {
+                  "position": 0.5,
+                  "attrs": {
+                    "text": {
+                      "text": "JPA / SQL / rede Docker",
+                      "font-weight": "400",
+                      "font-size": "small"
+                    }
+                  }
+                }
+              ],
+              "z": 12,
+              "isPublicNetwork": false,
+              "isEncrypted": false,
+              "protocol": "PostgreSQL",
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "High",
+                  "title": "Acesso indevido ao banco",
+                  "type": "Information disclosure",
+                  "description": "Uma configuração de rede ou credencial inadequada pode permitir acesso direto ao PostgreSQL.",
+                  "mitigation": "Restringir a porta do banco, usar credenciais fortes, manter o banco na rede interna e aplicar menor privilégio.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A02 Security Misconfiguration"
+                }
+              ],
+              "attrs": {
+                ".marker-target": {
+                  "class": "marker-target hasOpenThreats isInScope"
+                },
+                ".connection": {
+                  "class": "connection hasOpenThreats isInScope"
+                }
+              }
+            },
+            {
+              "type": "tm.Flow",
+              "size": {
+                "width": 10,
+                "height": 10
+              },
+              "smooth": true,
+              "source": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000003"
+              },
+              "target": {
+                "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000005"
+              },
+              "vertices": [
+                {
+                  "x": 760,
+                  "y": 515
+                }
+              ],
+              "id": "3db5e8b2-1d5f-4d28-8a09-8a1000000014",
+              "labels": [
+                {
+                  "position": 0.5,
+                  "attrs": {
+                    "text": {
+                      "text": "Eventos de segurança",
+                      "font-weight": "400",
+                      "font-size": "small"
+                    }
+                  }
+                }
+              ],
+              "z": 13,
+              "isPublicNetwork": false,
+              "isEncrypted": false,
+              "protocol": "Logs",
+              "outOfScope": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "status": "Open",
+                  "severity": "Medium",
+                  "title": "Logs sem integridade ou retenção",
+                  "type": "Repudiation",
+                  "description": "Logs podem ser apagados, alterados ou conter dados sensíveis sem política de retenção.",
+                  "mitigation": "Definir retenção, controle de acesso, integridade, alertas e proibir senhas, tokens e dados desnecessários nos logs.",
+                  "modelType": "STRIDE",
+                  "score": "DREAD pendente de pontuação detalhada; OWASP A09 Security Logging and Alerting Failures"
+                }
+              ],
+              "attrs": {
+                ".marker-target": {
+                  "class": "marker-target hasOpenThreats isInScope"
+                },
+                ".connection": {
+                  "class": "connection hasOpenThreats isInScope"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

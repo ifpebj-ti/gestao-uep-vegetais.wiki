@@ -104,3 +104,11 @@ Cada nova funcionalidade que trate autenticação, autorização, dados pessoais
 - [OWASP Top 10:2025](https://top10.owasp.org/2025/)
 - [OWASP Top 10 — página do projeto](https://owasp.org/projects/Top-Ten)
 - [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
+
+## 8. Modelo visual no Threat Dragon
+
+O modelo importável da arquitetura está disponível em:
+
+[Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais.wiki/blob/master/ThreatDragonModels/horta-facil/horta-facil-threat-model.json)
+
+O arquivo deve ser aberto no OWASP Threat Dragon 2.x. Ele representa o estado atual da arquitetura e mantém as ameaças como itens abertos até que os controles sejam implementados e validados.
