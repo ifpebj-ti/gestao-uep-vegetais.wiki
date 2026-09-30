@@ -11,7 +11,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ## 2. Soluções Analisadas
 
-* **Horta Fácil (Versão Legada - 2011):** Software acadêmico desktop desenvolvido originalmente por pesquisadores da UFLA/UFSJ focado em escalonamento contínuo.
+* **Terrarium (Versão Legada - 2011):** Software acadêmico desktop desenvolvido originalmente por pesquisadores da UFLA/UFSJ focado em escalonamento contínuo.
 * **Aegro / Infield (Agritask):** Plataformas comerciais robustas para gestão agrícola de médio e grande porte, com cadernos de campo digitais.
 * **Zarc - Plantio Certo (Embrapa):** Aplicativo oficial da Embrapa focado em zoneamento agrícola de risco climático e datas de plantio.
 * **Plantix / Planta:** Aplicativos focados em diagnóstico de pragas e calendários de rega/manutenção para jardinagem e cultivo doméstico.
@@ -20,7 +20,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ## 3. Matriz Comparativa de Funcionalidades
 
-| Funcionalidade / Requisito | Horta Fácil (Legado) | Aegro / Infield | Zarc (Embrapa) | Plantix / Planta | Horta Fácil (Modernizado) |
+| Funcionalidade / Requisito | Terrarium (Legado) | Aegro / Infield | Zarc (Embrapa) | Plantix / Planta | Terrarium (Modernizado) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Plataforma Principal** | Desktop (Windows XP/7) | Web / App Mobile | App Mobile | App Mobile | **Web Responsiva** |
 | **Motor de Escalonamento Agrícola** | Sim (Completo) | Não | Não | Não | **Sim (Automatizado)** |
@@ -33,7 +33,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ## 4. Análise Detalhada dos Concorrentes
 
-#### 4.1 Horta Fácil (Legado - UFLA/UFSJ)
+#### 4.1 Terrarium (Legado - UFLA/UFSJ)
 * **Pontos Fortes:** Algoritmo preciso de escalonamento que calcula módulos, área total e reserva de circulação.
 * **Pontos Fracos:** Aplicação desktop legada, incompatível com acessos modernos via navegador e sem interface adaptada a dispositivos portáteis.
 
@@ -49,7 +49,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ## 5. Diferenciais Competitivos
 
-A modernização do **Horta Fácil** preenche a lacuna existente entre softwares corporativos complexos e ferramentas acadêmicas desatualizadas. Os diferenciais estratégicos incluem:
+A modernização do **Terrarium** preenche a lacuna existente entre softwares corporativos complexos e ferramentas acadêmicas desatualizadas. Os diferenciais estratégicos incluem:
 
 * **Plataforma 100% Web Responsiva:** Acesso universal via navegador, adaptável tanto a telas de computadores quanto a navegadores móveis no campo, sem necessidade de instalação pesada.
 * **Kanban Operacional:** Interface visual organizada por fases de trabalho (*Semear*, *Transplantar*, *Colher*, *Limpar*).
@@ -60,6 +60,6 @@ A modernização do **Horta Fácil** preenche a lacuna existente entre softwares
 
 ## 6. Conclusão
 
-A análise demonstra a inexistência no mercado de uma ferramenta web gratuita que una o motor de inteligência agronômica para escalonamento contínuo a uma experiência visual simplificada de gestão de tarefas. O **Horta Fácil Modernizado** posiciona-se como uma aplicação direta, integrando o rigor conceitual da literatura agronômica com uma arquitetura web moderna e sustentável.
+A análise demonstra a inexistência no mercado de uma ferramenta web gratuita que una o motor de inteligência agronômica para escalonamento contínuo a uma experiência visual simplificada de gestão de tarefas. O **Terrarium Modernizado** posiciona-se como uma aplicação direta, integrando o rigor conceitual da literatura agronômica com uma arquitetura web moderna e sustentável.
 
 > Esta é uma análise exploratória. A conclusão sobre inexistência, preços, funcionalidades e posicionamento deve ser revisada com fontes, links, data de consulta e critérios comparáveis antes de ser usada como afirmação definitiva.

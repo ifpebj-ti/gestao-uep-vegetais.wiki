@@ -1,17 +1,17 @@
 {
   "summary": {
-    "title": "Horta Fácil — Threat Model",
-    "owner": "Equipe Horta Fácil",
-    "description": "Modelo de ameaças da arquitetura atual do Horta Fácil, com STRIDE, DREAD e referências ao OWASP Top 10:2025.",
+    "title": "Terrarium — Threat Model",
+    "owner": "Equipe Terrarium",
+    "description": "Modelo de ameaças da arquitetura atual do Terrarium, com STRIDE, DREAD e referências ao OWASP Top 10:2025.",
     "id": 0
   },
   "detail": {
     "contributors": [
       {
-        "name": "Equipe Horta Fácil"
+        "name": "Equipe Terrarium"
       }
     ],
-    "reviewer": "Equipe Horta Fácil",
+    "reviewer": "Equipe Terrarium",
     "diagrams": [
       {
         "title": "Fluxo principal da aplicação",

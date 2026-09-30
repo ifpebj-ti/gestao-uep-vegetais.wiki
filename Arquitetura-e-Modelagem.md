@@ -1,10 +1,10 @@
 # Arquitetura Geral e Modelagem de Dados
 
 > **Status:** em evolução  
-> **Escopo:** arquitetura proposta e modelo de domínio do Horta Fácil  
+> **Escopo:** arquitetura proposta e modelo de domínio do Terrarium
 > **Última revisão:** 29/09/2026
 
-Este documento descreve a arquitetura pretendida para a modernização do Horta Fácil e diferencia o que já existe no repositório do que ainda está planejado.
+Este documento descreve a arquitetura pretendida para a modernização do Terrarium e diferencia o que já existe no repositório do que ainda está planejado.
 
 ## 1. Estado atual da solução
 

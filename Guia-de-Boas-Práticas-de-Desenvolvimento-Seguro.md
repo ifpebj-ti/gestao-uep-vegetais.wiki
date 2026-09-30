@@ -4,7 +4,7 @@
 > **Escopo:** código, infraestrutura local, revisão de mudanças e tratamento de dados  
 > **Última revisão:** 29/09/2026
 
-Este guia define práticas mínimas para desenvolver, revisar e publicar o Horta Fácil com segurança. Ele complementa a [Modelagem de Ameaças](Modelagem-de-Ameacas) e deve ser revisado quando a arquitetura ou os dados tratados mudarem.
+Este guia define práticas mínimas para desenvolver, revisar e publicar o Terrarium com segurança. Ele complementa a [Modelagem de Ameaças](Modelagem-de-Ameacas) e deve ser revisado quando a arquitetura ou os dados tratados mudarem.
 
 ## 1. Princípios
 

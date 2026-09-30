@@ -6,10 +6,10 @@
 ## 1. Introdução
 
 ### 1.1 Contexto
-O planejamento e a gestão da produção agrícola em pequenas propriedades e Unidades Educativas de Produção (UEPs) ainda dependem fortemente de métodos manuais, como fichas em papel e planilhas informais. A ausência de uma ferramenta digital acessível no campo gera desorganização no escalonamento dos plantios, perda de prazos ideais de colheita e estimativas imprecisas de uso de água e área física. O software *Horta Fácil* original (desenvolvido por pesquisadores da UFLA/UFSJ por volta de 2010/2011) resolveu a lógica matemática do escalonamento agrícola, mas permaneceu como uma aplicação desktop legada e defasada para o uso moderno.
+O planejamento e a gestão da produção agrícola em pequenas propriedades e Unidades Educativas de Produção (UEPs) ainda dependem fortemente de métodos manuais, como fichas em papel e planilhas informais. A ausência de uma ferramenta digital acessível no campo gera desorganização no escalonamento dos plantios, perda de prazos ideais de colheita e estimativas imprecisas de uso de água e área física. O software *Terrarium* original (desenvolvido por pesquisadores da UFLA/UFSJ por volta de 2010/2011) resolveu a lógica matemática do escalonamento agrícola, mas permaneceu como uma aplicação desktop legada e defasada para o uso moderno.
 
 ### 1.2 Visão Geral da Solução
-Este projeto visa desenvolver a versão modernizada do **Horta Fácil**, uma plataforma Web/PWA focada na otimização e automação do planejamento agrícola contínuo. A ferramenta substituirá fichas de papel por uma experiência digital com visualização em Kanban para tarefas diárias, cálculo automático de canteiros e módulos, previsão de colheita, estimativa de consumo hídrico e operação *offline-first* para uso direto no canteiro sem dependência de sinal de internet.
+Este projeto visa desenvolver a versão modernizada do **Terrarium**, uma plataforma Web/PWA focada na otimização e automação do planejamento agrícola contínuo. A ferramenta substituirá fichas de papel por uma experiência digital com visualização em Kanban para tarefas diárias, cálculo automático de canteiros e módulos, previsão de colheita, estimativa de consumo hídrico e operação *offline-first* para uso direto no canteiro sem dependência de sinal de internet.
 
 ---
 
@@ -48,4 +48,4 @@ Desenvolver uma plataforma web responsiva de escalonamento e gestão de hortas q
 
 ## 4. Considerações Finais
 
-A modernização do **Horta Fácil** preserva a inteligência agronômica original ao mesmo tempo em que adota padrões modernos de engenharia de software para atender o contexto real do campo. A combinação entre automação de cálculos, interface operacional ágil e suporte offline confere robustez e viabilidade prática à plataforma.
+A modernização do **Terrarium** preserva a inteligência agronômica original ao mesmo tempo em que adota padrões modernos de engenharia de software para atender o contexto real do campo. A combinação entre automação de cálculos, interface operacional ágil e suporte offline confere robustez e viabilidade prática à plataforma.

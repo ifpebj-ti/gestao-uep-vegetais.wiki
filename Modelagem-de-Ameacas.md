@@ -4,7 +4,7 @@
 > **Metodologias:** STRIDE e DREAD  
 > **Última revisão:** 29/09/2026
 
-Este documento registra os principais riscos de segurança conhecidos para o Horta Fácil. As mitigações classificadas como planejadas não devem ser tratadas como controles já implementados.
+Este documento registra os principais riscos de segurança conhecidos para o Terrarium. As mitigações classificadas como planejadas não devem ser tratadas como controles já implementados.
 
 ## 1. Ativos protegidos
 
@@ -75,7 +75,7 @@ OWASP   -> classe de risco e controles recomendados
 
 ## 6. Mapeamento para o OWASP Top 10:2025
 
-| OWASP | Aplicação no Horta Fácil | Controles ou evidências | Situação |
+| OWASP | Aplicação no Terrarium | Controles ou evidências | Situação |
 | :--- | :--- | :--- | :--- |
 | **A01 — Broken Access Control** | Acesso a hortas de outros usuários, alteração de IDs e uso indevido de papéis | Autorização no backend por recurso, vínculo entre usuário e horta e testes contra IDOR/BOLA | Pendente |
 | **A02 — Security Misconfiguration** | Credenciais padrão, portas expostas, CORS permissivo, Actuator e configuração por ambiente | Segredos fora do Git, portas mínimas, CORS explícito, HTTPS e revisão do Compose | Parcial |
@@ -109,6 +109,6 @@ Cada nova funcionalidade que trate autenticação, autorização, dados pessoais
 
 O modelo importável da arquitetura está disponível em:
 
-[Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais/wiki/ThreatDragonModels/horta-facil/horta-facil-threat-model.json)
+[Baixar modelo Threat Dragon](https://github.com/ifpebj-ti/gestao-uep-vegetais/wiki/ThreatDragonModels/terrarium/terrarium-threat-model.json)
 
 O arquivo deve ser aberto no OWASP Threat Dragon 2.x. Ele representa o estado atual da arquitetura e mantém as ameaças como itens abertos até que os controles sejam implementados e validados.

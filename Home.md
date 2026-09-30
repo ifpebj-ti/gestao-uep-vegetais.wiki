@@ -1,8 +1,8 @@
-# 🌿 Wiki do Projeto Horta Fácil
+# 🌿 Wiki do Projeto Terrarium
 
 ## Visão geral
 
-O Horta Fácil é um projeto de modernização de um software acadêmico legado de planejamento agrícola. A solução pretende apoiar pequenos produtores, horticultores, técnicos e estudantes no planejamento de hortas e no escalonamento contínuo da produção.
+O Terrarium é um projeto de modernização de um software acadêmico legado de planejamento agrícola. A solução pretende apoiar pequenos produtores, horticultores, técnicos e estudantes no planejamento de hortas e no escalonamento contínuo da produção.
 
 O repositório encontra-se em desenvolvimento inicial. A base atual contém a infraestrutura Docker, uma API Spring Boot com autenticação JWT e a estrutura inicial do frontend. O motor agronômico, o calendário, o Kanban e o suporte offline-first ainda são funcionalidades planejadas.
 

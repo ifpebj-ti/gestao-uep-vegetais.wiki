@@ -1,6 +1,6 @@
-# 📋 User Stories — Horta Fácil
+# 📋 User Stories — Terrarium
 
-Este documento reúne as **User Stories** e seus respectivos **Critérios de Aceite** do Horta Fácil.
+Este documento reúne as **User Stories** e seus respectivos **Critérios de Aceite** do Terrarium.
 
 > **Importante:** uma User Story documentada não significa que a funcionalidade já foi implementada. O status de cada história deve ser controlado no backlog do projeto e validado por testes ou evidências.
 
@@ -259,7 +259,7 @@ A numeração atual preserva os IDs já utilizados. A ausência da US-30 deve se
 ### Critérios de Aceite
 
 - [ ] O usuário pode acessar o terceiro menu principal para visualizar as informações institucionais do software.
-- [ ] A tela exibe os créditos e dados sobre o projeto Horta Fácil.
+- [ ] A tela exibe os créditos e dados sobre o projeto Terrarium.
 
 ---
 
@@ -397,7 +397,7 @@ A numeração atual preserva os IDs já utilizados. A ausência da US-30 deve se
 ### Critérios de Aceite
 
 - [ ] A tela de login deve exibir botões de autenticação para provedores externos (ex: "Continuar com o Google").
-- [ ] O sistema deve solicitar autorização do provedor via protocolo seguro (como OAuth 2.0) e mapear o e-mail recebido para uma conta no Horta Fácil.
+- [ ] O sistema deve solicitar autorização do provedor via protocolo seguro (como OAuth 2.0) e mapear o e-mail recebido para uma conta no Terrarium.
 - [ ] Se for o primeiro acesso daquele e-mail através do provedor social, o sistema deve provisionar (criar) a conta automaticamente no banco de dados.
 - [ ] Em caso de falha, cancelamento ou recusa de permissão no provedor, o sistema deve redirecionar de volta à tela de login com uma mensagem de erro compreensível.
 
