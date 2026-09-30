@@ -115,7 +115,11 @@ O arquivo está disponível em:
 
 O arquivo deve ser aberto no OWASP Threat Dragon 2.x. As ameaças permanecem como itens abertos até que os controles sejam implementados e validados.
 
-### 8.1. Como ler o diagrama
+### 8.1. Diagrama exportado
+
+![Arquitetura atual e planejada do Terrarium](ThreatDragonModels/terrarium/arquitetura-atual-e-planejada.svg)
+
+### 8.2. Como ler o diagrama
 
 | Região | Elementos representados | Interpretação |
 | :--- | :--- | :--- |
