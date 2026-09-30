@@ -1,6 +1,19 @@
 # 📋 User Stories — Horta Fácil
 
-Este documento reúne todas as **User Stories** e seus respectivos **Critérios de Aceite** que compõem o backlog do sistema **Horta Fácil**.
+Este documento reúne as **User Stories** e seus respectivos **Critérios de Aceite** do Horta Fácil.
+
+> **Importante:** uma User Story documentada não significa que a funcionalidade já foi implementada. O status de cada história deve ser controlado no backlog do projeto e validado por testes ou evidências.
+
+## Organização do backlog
+
+As histórias devem receber, além do ID:
+
+- prioridade: **MVP**, **Próxima versão** ou **Futuro**;
+- status: **Não iniciada**, **Em desenvolvimento**, **Em revisão** ou **Concluída**;
+- dependências técnicas ou de negócio;
+- evidência de aceite, como teste, endpoint, tela ou demonstração.
+
+A numeração atual preserva os IDs já utilizados. A ausência da US-30 deve ser resolvida mantendo o ID reservado explicitamente ou renumerando as histórias com registro da decisão; não se deve criar uma história nova sem confirmar o requisito correspondente.
 
 ---
 

@@ -1,107 +1,215 @@
 # Arquitetura Geral e Modelagem de Dados
 
-Este documento formaliza a arquitetura técnica, a esteira de engenharia reversa e a modelagem relacional de dados para a modernização do software Horta Fácil 1.5 (projeto acadêmico original de 2009/2011 da UFLA/UFSJ, financiado por FAPEMIG, CNPq e CAPES). O objetivo é substituir a arquitetura legada desktop mono-usuário por uma solução web desacoplada, responsiva, auditável e conteinerizada.
+> **Status:** em evolução  
+> **Escopo:** arquitetura proposta e modelo de domínio do Horta Fácil  
+> **Última revisão:** 29/09/2026
 
-## 1. Visão Geral da Arquitetura do Sistema
-A nova solução adota uma arquitetura em Três Camadas Desacopladas (Client-Server / API-First), garantindo independência de tecnologias entre a interface de usuário, o motor agronômico de cálculo e o armazenamento relacional.
+Este documento descreve a arquitetura pretendida para a modernização do Horta Fácil e diferencia o que já existe no repositório do que ainda está planejado.
 
-### 1.1. Descrição das Camadas
-*   **Camada de Apresentação (Frontend):** Interface web responsiva focada no agricultor familiar e gestor de hortas escolares/comunitárias. Substitui os formulários nativos do Clarion por telas interativas com catálogo botânico, formulários de dimensionamento guiados e visualização em calendário semanal. Stack baseada em Single Page Application (SPA/PWA) usando React, TypeScript, Tailwind CSS e Lucide.
-*   **Camada de Aplicação (Backend):** API RESTful com desacoplamento rigoroso entre as regras de negócio agronômicas e a persistência em banco. Contém validadores de esquema e testes unitários automatizados para assegurar a fidelidade matemática das equações de escalonamento. Suporta implementação via Node.js (Express) ou Python (FastAPI + Pydantic).
-*   **Camada de Persistência (Banco de Dados):** Instância PostgreSQL (versão 16) substituindo o formato binário fechado TopSpeed (.TPS) do ecossistema Clarion, oferecendo garantias ACID, integridade referencial e auditoria transacional. Utiliza volume Docker para persistência estruturada em 3ª Forma Normal (3FN).
+## 1. Estado atual da solução
 
-## 2. Engenharia Reversa e De-Para dos Dados Legados
-A auditoria estrutural e a extração dos cabeçalhos binários proprietários do Clarion revelaram a seguinte correspondência entre o sistema legado e o novo banco relacional:
+| Área | Implementação atual | Situação |
+| :--- | :--- | :--- |
+| Backend | Java 21, Spring Boot, Spring Web, Spring Security, Spring Data JPA e Bean Validation | Implementado inicialmente |
+| Autenticação | JWT assinado com HMAC256 e senhas protegidas com BCrypt | Implementado inicialmente |
+| Banco de dados | PostgreSQL 16 executado via Docker Compose | Infraestrutura configurada |
+| Frontend | Estrutura inicial servida por Nginx | Em desenvolvimento |
+| PWA/offline-first | Não implementado no estado atual | Planejado |
+| Motor agronômico | Ainda não disponível no código atual | Planejado |
+| Kanban e calendário | Ainda não disponíveis no código atual | Planejado |
 
-| Arquivo Legado (.TPS) | Papel no Software Clarion (2009) | Nova Tabela (PostgreSQL) | Responsabilidade no Domínio Moderno |
-| :--- | :--- | :--- | :--- |
-| **MODELO.TPS** | Modelos de cultivo botânicos, espaçamentos, produtividade e ciclos fenológicos em semanas[cite: 7]. | `modelos_cultivo` | Catálogo oficial de parâmetros agronômicos de referência para dimensionamento. |
-| **HORTA.TPS** | Cadastro de propriedades, nomes de hortas, descrições e observações gerais[cite: 7]. | `hortas` | Registro das unidades produtivas e definição de dimensões padrão dos canteiros (largura e comprimento). |
-| **CULTURA.TPS** | Tabela associativa relacionando horta, modelo agronômico, demanda semanal e data de início. | `planejamentos` | Mapeamento operacional da colheita contínua: metas semanais, cálculos de canteiros e cronograma. |
-| **Perfil.TPS** | Identificador de perfil e preferências do usuário. | `perfis_configuracao` | Armazenamento de preferências operacionais, margens de perda regionais e parâmetros de irrigação. |
+As referências oficiais para a implementação atual são o `backend/pom.xml`, o `docker-compose.yml`, o `backend/src` e o `frontend/package.json`.
 
-## 3. Formalização Matemática do Motor Agronômico de Cálculo
-O serviço de dimensionamento semanal contínuo (*Escalonamento Service*) traduz a pesquisa acadêmica de 2009 e os dados do manual técnico através das seguintes equações determinísticas:
+## 2. Arquitetura alvo
 
-1.  **Ocupação Temporal Contínua do Canteiro ($S_{ocupacao}$ em semanas):**
-    $$S_{ocupacao} = semanas\_desenvolvimento + semanas\_colheita + semanas\_limpeza$$
+A arquitetura alvo utiliza três camadas, mantendo as regras de negócio independentes da interface e da persistência:
 
-2.  **Densidade Agronômica ($D$ em plantas/m²):**
-    $$D = 1 / (espacamento\_horizontal\_m \times espacamento\_vertical\_m)$$
-
-3.  **Capacidade Produtiva de 1 Canteiro Padrão ($C$ em plantas):**
-    $$C = (largura\_padrao\_m \times comprimento\_padrao\_m) \times D$$
-
-4.  **Demanda Bruta Semanal com Fator de Perda Comercial ($D_{bruta}$):**
-    $$D_{bruta} = demanda\_semanal\_desejada / taxa\_comercializacao$$
-
-5.  **Canteiros a Semear por Semana ($N_{semana}$):**
-    $$N_{semana} = \lceil D_{bruta} / C \rceil$$
-
-6.  **Total de Canteiros Necessários na Horta para Safra Ininterrupta:**
-    $$Total\_Canteiros = N_{semana} \times S_{ocupacao}$$
-
-7.  **Área Total Ocupada (m²):**
-    $$Area\_Total = Total\_Canteiros \times (largura\_padrao\_m \times comprimento\_padrao\_m)$$
-
-
-## 4. Modelo Relacional de Dados
-O diagrama entidade-relacionamento abaixo formaliza a estrutura relacional normalizada (3FN) que substitui os arquivos binários TopSpeed (.TPS) do sistema legado. As três entidades principais — **HORTAS**, **MODELOS_CULTIVO** e **PLANEJAMENTOS** — refletem o de-para descrito na Seção 2.
-
-### 4.1. Tabela `HORTAS`
-Registro das unidades produtivas com dimensões padrão dos canteiros.
-
-| Tipo | Coluna | Chave | Descrição |
-| :--- | :--- | :--- | :--- |
-| `int` | `id` | PK | Identificador único da horta |
-| `string` | `nome` | | Nome da horta/área |
-| `numeric` | `largura_padrao_m` | | Largura do canteiro (ex: 1.0m) |
-| `numeric` | `comprimento_padrao_m` | | Comprimento do canteiro (ex: 10.0m) |
-| `text` | `observacoes` | | Observações gerais |
-| `timestamp` | `criado_em` | | Data de criação do registro |
-
-### 4.2. Tabela `MODELOS_CULTIVO`
-Catálogo oficial de parâmetros agronômicos de referência para dimensionamento.
-
-| Tipo | Coluna | Chave | Descrição |
-| :--- | :--- | :--- | :--- |
-| `int` | `id` | PK | Identificador único do modelo |
-| `string` | `nome_modelo` | | Abobrinha Caserta, Alface lisa… |
-| `string` | `cultura_cultivar` | | Espécie/Cultivar botânica |
-| `numeric` | `espacamento_horizontal_m` | | Distância entre linhas |
-| `numeric` | `espacamento_vertical_m` | | Distância entre plantas |
-| `numeric` | `producao_por_planta` | | Produção média |
-| `string` | `unidade_producao` | | kg, cabeças, maços |
-| `numeric` | `taxa_comercializacao` | | Fator de aproveitamento (ex: 0.8) |
-| `int` | `semanas_sementeira` | | Ciclo em sementeira |
-| `int` | `semanas_desenvolvimento` | | Ciclo no canteiro |
-| `int` | `semanas_colheita` | | Período colheita ativa |
-| `int` | `semanas_limpeza` | | Tempo de pousio/limpeza |
-
-### 4.3. Tabela `PLANEJAMENTOS`
-Mapeamento operacional da colheita contínua: metas semanais, cálculos de canteiros e cronograma.
-
-| Tipo | Coluna | Chave | Descrição |
-| :--- | :--- | :--- | :--- |
-| `int` | `id` | PK | Identificador único do planejamento |
-| `int` | `horta_id` | FK | Chave para HORTAS |
-| `int` | `modelo_id` | FK | Chave para MODELOS_CULTIVO |
-| `numeric` | `demanda_semanal_unidades` | | Meta de colheita/semana |
-| `date` | `data_inicio_semeadura` | | Início do ciclo |
-| `numeric` | `canteiros_semanais` | | Canteiros a semear por semana |
-| `numeric` | `total_canteiros` | | Total de canteiros contínuos |
-| `numeric` | `area_total_m2` | | Área total em m² |
-| `numeric` | `lamina_agua_diaria_mm` | | Demanda hídrica (ex: 5mm) |
-| `string` | `status` | | ATIVO / CONCLUIDO |
-| `timestamp` | `criado_em` | | Data de criação do registro |
-
-### 4.4. Relacionamentos
-
-```
-HORTAS (1) ──── possui ────> (N) PLANEJAMENTOS
-MODELOS_CULTIVO (1) ── utilizado em ──> (N) PLANEJAMENTOS
+```text
+Frontend web/PWA
+        │ HTTP/JSON
+        ▼
+API REST Spring Boot
+        │ JPA/Hibernate
+        ▼
+PostgreSQL
 ```
 
-- Uma **HORTA** possui zero ou mais **PLANEJAMENTOS** (`horta_id` FK).
-- Um **MODELO DE CULTIVO** é utilizado em zero ou mais **PLANEJAMENTOS** (`modelo_id` FK).
-- Cada **PLANEJAMENTO** pertence a exatamente uma **HORTA** e referencia exatamente um **MODELO DE CULTIVO**.
+### 2.1. Camada de apresentação
+
+A interface será uma aplicação web responsiva, com possibilidade de evolução para PWA. Ela deverá consumir a API REST e oferecer:
+
+- cadastro e consulta de hortas;
+- cadastro de modelos de cultivo;
+- dimensionamento agrícola;
+- calendário de cultivo;
+- painel operacional de tarefas;
+- suporte offline, quando a sincronização for definida e implementada.
+
+React, Tailwind, Lucide e outras bibliotecas de frontend só devem ser consideradas tecnologias oficiais depois de serem adicionadas ao `frontend/package.json` e utilizadas pelo frontend.
+
+### 2.2. Camada de aplicação
+
+O backend atual é uma API REST em Spring Boot. A organização deverá separar:
+
+- controladores HTTP e DTOs;
+- serviços com regras de negócio;
+- entidades e repositórios de persistência;
+- autenticação e autorização;
+- validações e tratamento de erros;
+- testes unitários e de integração.
+
+O motor de escalonamento agrícola deverá ser implementado como um serviço de domínio testável, sem depender diretamente de controladores ou de consultas ao banco.
+
+### 2.3. Camada de persistência
+
+O PostgreSQL 16 é executado pelo Docker Compose e acessado pelo backend por meio do Spring Data JPA/Hibernate. O ambiente utiliza volume nomeado para persistência local.
+
+Antes de considerar a solução pronta para produção, ainda será necessário definir:
+
+- estratégia de migração de banco;
+- política de backup e restauração;
+- constraints e índices;
+- retenção e auditoria de dados;
+- separação das configurações por ambiente.
+
+## 3. Modelo de domínio proposto
+
+O modelo abaixo representa o domínio planejado. Ele não deve ser interpretado como tabelas já existentes enquanto as entidades e migrações não forem implementadas.
+
+### 3.1. Entidades principais
+
+| Entidade | Responsabilidade |
+| :--- | :--- |
+| `usuarios` | Identidade, credenciais e perfil de acesso |
+| `hortas` | Unidades produtivas e dimensões dos canteiros |
+| `modelos_cultivo` | Parâmetros agronômicos de uma espécie/cultivar |
+| `planejamentos` | Metas, datas e resultados do dimensionamento |
+| `tarefas` | Atividades de semeadura, transplantio, colheita e limpeza |
+| `perdas` | Registro de perdas e motivo do recálculo |
+| `auditoria` | Histórico de operações relevantes e autoria |
+
+As entidades `tarefas`, `perdas` e `auditoria` ainda precisam ser detalhadas quando as respectivas funcionalidades forem priorizadas.
+
+### 3.2. Relacionamentos principais
+
+```text
+USUARIO (1) ───── possui ─────> (N) HORTA
+HORTA (1) ───── contém ───────> (N) PLANEJAMENTO
+MODELO_CULTIVO (1) ───────────> (N) PLANEJAMENTO
+PLANEJAMENTO (1) ─────────────> (N) TAREFA
+PLANEJAMENTO (1) ─────────────> (N) PERDA
+```
+
+O relacionamento entre usuário e horta é obrigatório para impedir que um usuário acesse ou altere dados de outra pessoa.
+
+## 4. Engenharia reversa do sistema legado
+
+O de-para abaixo é uma hipótese de mapeamento do domínio legado e deverá ser validado contra os arquivos `.TPS`, o manual técnico e os responsáveis pelo sistema original antes de qualquer migração.
+
+| Arquivo legado | Responsabilidade identificada | Entidade alvo |
+| :--- | :--- | :--- |
+| `MODELO.TPS` | Modelos botânicos, espaçamentos, produtividade e ciclos | `modelos_cultivo` |
+| `HORTA.TPS` | Hortas, propriedades e observações | `hortas` |
+| `CULTURA.TPS` | Relação entre horta, cultura, demanda e início | `planejamentos` |
+| `Perfil.TPS` | Preferências e identificação do perfil | `usuarios` e configurações da horta |
+
+Não deve ser realizada migração automática sem validar campos, unidades, codificação, chaves e regras de negócio do formato original.
+
+## 5. Formalização do motor agronômico
+
+As equações abaixo são uma especificação inicial. Cada fórmula deverá ter testes automatizados com exemplos reais e unidades explicitamente documentadas.
+
+1. **Ocupação temporal do canteiro:**
+
+   `S_ocupacao = semanas_desenvolvimento + semanas_colheita + semanas_limpeza`
+
+2. **Densidade agronômica:**
+
+   `D = 1 / (espacamento_horizontal_m × espacamento_vertical_m)`
+
+3. **Capacidade de um canteiro:**
+
+   `C = (largura_padrao_m × comprimento_padrao_m) × D`
+
+4. **Demanda bruta semanal:**
+
+   `D_bruta = demanda_semanal_desejada / taxa_aproveitamento`
+
+5. **Canteiros a semear por semana:**
+
+   `N_semana = teto(D_bruta / C)`
+
+6. **Total de canteiros:**
+
+   `total_canteiros = N_semana × S_ocupacao`
+
+7. **Área total de canteiros:**
+
+   `area_canteiros_m2 = total_canteiros × (largura_padrao_m × comprimento_padrao_m)`
+
+### 5.1. Regras que ainda precisam ser fechadas
+
+- diferença entre produção por planta e demanda em kg, unidades ou maços;
+- significado exato de `taxa_aproveitamento`;
+- tratamento do período de sementeira;
+- reserva de circulação;
+- cálculo de água por cultura e por fase;
+- limites mínimos e máximos dos parâmetros;
+- arredondamento de plantas, canteiros e áreas;
+- comportamento quando a taxa de aproveitamento for zero ou inválida.
+
+## 6. Modelo relacional inicial
+
+### 6.1. `hortas`
+
+| Tipo | Coluna | Chave | Descrição |
+| :--- | :--- | :--- | :--- |
+| UUID | `id` | PK | Identificador da horta |
+| UUID | `usuario_id` | FK | Usuário proprietário |
+| varchar | `nome` | | Nome da horta |
+| numeric | `largura_padrao_m` | | Largura do canteiro |
+| numeric | `comprimento_padrao_m` | | Comprimento do canteiro |
+| text | `observacoes` | | Observações gerais |
+| timestamptz | `criado_em` | | Data de criação |
+
+### 6.2. `modelos_cultivo`
+
+| Tipo | Coluna | Descrição |
+| :--- | :--- | :--- |
+| UUID | `id` | Identificador do modelo |
+| varchar | `nome_modelo` | Nome da cultura/cultivar |
+| numeric | `espacamento_horizontal_m` | Espaçamento entre linhas |
+| numeric | `espacamento_vertical_m` | Espaçamento entre plantas |
+| numeric | `producao_por_planta` | Produção média e sua unidade |
+| varchar | `unidade_producao` | kg, unidade, cabeça, maço etc. |
+| numeric | `taxa_aproveitamento` | Valor entre 0 e 1 |
+| integer | `semanas_sementeira` | Duração da sementeira |
+| integer | `semanas_desenvolvimento` | Desenvolvimento no canteiro |
+| integer | `semanas_colheita` | Período de colheita |
+| integer | `semanas_limpeza` | Limpeza/preparo |
+
+### 6.3. `planejamentos`
+
+| Tipo | Coluna | Descrição |
+| :--- | :--- | :--- |
+| UUID | `id` | Identificador do planejamento |
+| UUID | `horta_id` | Horta relacionada |
+| UUID | `modelo_id` | Modelo de cultivo relacionado |
+| numeric | `demanda_semanal` | Meta e unidade correspondente |
+| date | `data_inicio_semeadura` | Início do ciclo |
+| integer | `canteiros_semanais` | Canteiros por semana |
+| integer | `total_canteiros` | Total necessário |
+| numeric | `area_total_m2` | Área calculada |
+| varchar | `status` | Estado do planejamento |
+| timestamptz | `criado_em` | Data de criação |
+
+## 7. Referências de implementação
+
+- `backend/pom.xml`: dependências e versão do backend;
+- `backend/src/main/java`: API, autenticação e domínio atualmente implementados;
+- `backend/src/main/resources/application.yml`: configuração da aplicação;
+- `docker-compose.yml`: serviços, PostgreSQL, rede e volumes;
+- `frontend/package.json`: scripts e dependências atuais do frontend;
+- `README.md`: visão geral e estrutura do repositório.
+
+Este documento deve ser atualizado sempre que a stack, o modelo de dados ou uma decisão arquitetural for alterada.

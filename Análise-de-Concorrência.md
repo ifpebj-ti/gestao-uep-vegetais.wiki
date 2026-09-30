@@ -1,10 +1,15 @@
-### 1. Introdução
+# Análise de Concorrência
+
+> **Status:** análise exploratória  
+> **Última revisão:** 29/09/2026
+
+## 1. Introdução
 
 A análise de concorrência tem como objetivo avaliar as soluções existentes no mercado agrícola e acadêmico para identificar lacunas, boas práticas e oportunidades de inovação no planejamento de hortas e gestão de pequenos cultivos. Embora o agronegócio possua diversas ferramentas voltadas para grandes lavouras e controle financeiro, há uma carência evidente de aplicações acessíveis voltadas especificamente para o escalonamento contínuo de produção de hortaliças e organizadas para o trabalho operacional do pequeno produtor.
 
 ---
 
-### 2. Soluções Analisadas
+## 2. Soluções Analisadas
 
 * **Horta Fácil (Versão Legada - 2011):** Software acadêmico desktop desenvolvido originalmente por pesquisadores da UFLA/UFSJ focado em escalonamento contínuo.
 * **Aegro / Infield (Agritask):** Plataformas comerciais robustas para gestão agrícola de médio e grande porte, com cadernos de campo digitais.
@@ -13,7 +18,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ---
 
-### 3. Matriz Comparativa de Funcionalidades
+## 3. Matriz Comparativa de Funcionalidades
 
 | Funcionalidade / Requisito | Horta Fácil (Legado) | Aegro / Infield | Zarc (Embrapa) | Plantix / Planta | Horta Fácil (Modernizado) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -26,7 +31,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ---
 
-### 4. Análise Detalhada dos Concorrentes
+## 4. Análise Detalhada dos Concorrentes
 
 #### 4.1 Horta Fácil (Legado - UFLA/UFSJ)
 * **Pontos Fortes:** Algoritmo preciso de escalonamento que calcula módulos, área total e reserva de circulação.
@@ -42,7 +47,7 @@ A análise de concorrência tem como objetivo avaliar as soluções existentes n
 
 ---
 
-### 5. Diferenciais Competitivos
+## 5. Diferenciais Competitivos
 
 A modernização do **Horta Fácil** preenche a lacuna existente entre softwares corporativos complexos e ferramentas acadêmicas desatualizadas. Os diferenciais estratégicos incluem:
 
@@ -53,6 +58,8 @@ A modernização do **Horta Fácil** preenche a lacuna existente entre softwares
 
 ---
 
-### 6. Conclusão
+## 6. Conclusão
 
 A análise demonstra a inexistência no mercado de uma ferramenta web gratuita que una o motor de inteligência agronômica para escalonamento contínuo a uma experiência visual simplificada de gestão de tarefas. O **Horta Fácil Modernizado** posiciona-se como uma aplicação direta, integrando o rigor conceitual da literatura agronômica com uma arquitetura web moderna e sustentável.
+
+> Esta é uma análise exploratória. A conclusão sobre inexistência, preços, funcionalidades e posicionamento deve ser revisada com fontes, links, data de consulta e critérios comparáveis antes de ser usada como afirmação definitiva.

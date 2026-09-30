@@ -1,31 +1,106 @@
-# Modelagem de Ameaças (Estratégia STRIDE e DREAD)
+# Modelagem de Ameaças — STRIDE, DREAD e OWASP Top 10
 
-Este documento estabelece a modelagem de ameaças estruturada para o projeto, atendendo aos requisitos obrigatórios da documentação de Segurança e Privacidade. A análise combina a metodologia **STRIDE** (para categorizar as principais ameaças) com a matriz **DREAD** (para calcular o impacto e a severidade).
+> **Status:** análise inicial  
+> **Metodologias:** STRIDE e DREAD  
+> **Última revisão:** 29/09/2026
 
-## 1. O que precisa ser protegido (Ativos)
-Para garantir a segurança do sistema, os seguintes ativos críticos foram identificados e precisam de proteção contínua:
-* **Credenciais de Autenticação:** Senhas, tokens de sessão (JWT) e chaves de API.
-* **Dados Pessoais e Sensíveis:** Informações de identificação dos usuários, documentos acadêmicos ou laudos, em conformidade com as diretrizes da LGPD.
-* **Banco de Dados:** Integridade e disponibilidade dos registros transacionais e cadastrais do sistema.
-* **Infraestrutura e Disponibilidade:** Máquina virtual (VM), contêineres Docker e endpoints da API que sustentam o funcionamento da aplicação.
+Este documento registra os principais riscos de segurança conhecidos para o Horta Fácil. As mitigações classificadas como planejadas não devem ser tratadas como controles já implementados.
 
-## 2. Metodologia de Avaliação (DREAD)
-O impacto e a severidade de cada ameaça foram avaliados com base na matriz DREAD, gerando uma pontuação de 1 (Baixo) a 10 (Crítico) baseada em:
-* **D**amage (Dano): Qual o impacto financeiro, de reputação ou de privacidade se o ataque ocorrer?
-* **R**eproducibility (Reprodutibilidade): Quão fácil é reproduzir o ataque?
-* **E**xploitability (Explorabilidade): Quanto conhecimento técnico é necessário para realizar o ataque?
-* **A**ffected Users (Usuários Afetados): Qual a proporção de usuários impactados?
-* **D**iscoverability (Descobrimento): Quão fácil é para um invasor descobrir a vulnerabilidade?
+## 1. Ativos protegidos
 
-## 3. Principais ameaças, impacto e como a equipe pretende mitigar
+- credenciais, senhas e tokens de autenticação;
+- dados pessoais e dados das hortas;
+- integridade dos planejamentos e parâmetros agronômicos;
+- banco de dados, volumes e backups;
+- API, frontend, containers e rede Docker;
+- disponibilidade do ambiente.
 
-A tabela abaixo detalha as principais ameaças categorizadas pelo modelo STRIDE, avalia o seu impacto na arquitetura e define as estratégias de como a equipe pretende mitigar cada risco.
+Documentos acadêmicos, laudos e dados de saúde só devem permanecer nesta lista se forem realmente tratados pelo produto.
 
-| Categoria (STRIDE) | Principais ameaças identificadas no sistema | Impacto e Severidade (DREAD) | Como a equipe pretende mitigar |
+## 2. Metodologias
+
+O STRIDE categoriza as ameaças em falsificação de identidade, adulteração, repúdio, divulgação de informação, negação de serviço e elevação de privilégio.
+
+O DREAD deve ser registrado por ameaça, com uma nota de 1 a 10 para cada dimensão:
+
+- **Damage:** dano causado;
+- **Reproducibility:** facilidade de reproduzir;
+- **Exploitability:** conhecimento necessário;
+- **Affected users:** quantidade de usuários afetados;
+- **Discoverability:** facilidade de descobrir a falha.
+
+Quando a equipe utilizar uma nota final, deve registrar também as cinco notas que a justificam.
+
+### 2.1. OWASP Top 10:2025
+
+O projeto também adota o [OWASP Top 10:2025](https://top10.owasp.org/2025/) como referência para riscos de aplicações web. A lista é um documento de conscientização e não substitui testes de segurança, revisão de código ou uma auditoria completa.
+
+O uso combinado será:
+
+~~~
+STRIDE  -> categoria da ameaça
+DREAD   -> prioridade e severidade
+OWASP   -> classe de risco e controles recomendados
+~~~
+
+## 3. Matriz inicial de riscos
+
+| Categoria | Ameaça | Risco inicial | Mitigação | Situação |
+| :--- | :--- | :--- | :--- | :--- |
+| Spoofing | Uso de credenciais ou tokens roubados | Alto | BCrypt, expiração de token, HTTPS, proteção contra tentativas repetidas | Parcial |
+| Tampering | Alteração de IDs, payloads ou dados de terceiros | Crítico | Bean Validation, autorização por recurso, consultas seguras e testes de IDOR/BOLA | Pendente |
+| Repudiation | Ação crítica sem autoria rastreável | Médio | Logs de auditoria com usuário, data, ação e recurso | Pendente |
+| Information Disclosure | Erros verbosos ou endpoints sem autorização | Crítico | Respostas genéricas, autorização no backend e revisão de logs | Parcial |
+| Denial of Service | Muitas requisições ou payloads excessivos | Alto | Rate limiting, limites de payload e proteção no proxy | Pendente |
+| Elevation of Privilege | Usuário comum obtém privilégios administrativos | Crítico | RBAC no backend e nunca aceitar papel privilegiado diretamente do cliente | Parcial |
+
+## 4. Evidências do estado atual
+
+- o backend utiliza BCrypt para proteger senhas;
+- a autenticação utiliza JWT com expiração configurada no serviço de tokens;
+- a aplicação possui papéis ADMIN e USUARIO;
+- o ambiente Docker executa o backend com usuário sem privilégios de root;
+- ainda não há evidência de rate limiting, auditoria, MFA, recuperação de senha ou confirmação de e-mail;
+- a configuração do cadastro deve ser revisada para garantir que o papel do usuário não possa ser escolhido livremente pelo cliente.
+
+## 5. Próximas ações
+
+1. registrar as notas DREAD detalhadas para cada ameaça;
+2. testar autenticação, autorização e acesso a recursos de outros usuários;
+3. definir política de logs e auditoria;
+4. implementar rate limiting para login e endpoints sensíveis;
+5. revisar CORS, headers, HTTPS e armazenamento de tokens;
+6. avaliar os dados tratados segundo finalidade, retenção e direitos da LGPD;
+7. atualizar esta página após cada mudança relevante de arquitetura ou autenticação.
+
+## 6. Mapeamento para o OWASP Top 10:2025
+
+| OWASP | Aplicação no Horta Fácil | Controles ou evidências | Situação |
 | :--- | :--- | :--- | :--- |
-| **S**poofing (Falsificação de Identidade) | Um atacante tenta se passar por um usuário legítimo utilizando credenciais roubadas ou interceptando tokens de sessão soltos. | **Impacto Alto (8/10):** Acesso não autorizado a contas compromete a privacidade e permite ações destrutivas em nome do usuário. | Implementar autenticação forte baseada em JWT com tempo de expiração curto. Armazenar senhas com hash seguro (ex: bcrypt). Forçar o uso de HTTPS e proxy reverso para proteger o tráfego. |
-| **T**ampering (Adulteração de Dados) | Modificação maliciosa de requisições HTTP (ex: alterar IDs em payloads) ou injeção de scripts (XSS/SQLi) para alterar dados no banco de dados. | **Impacto Crítico (9/10):** Corrupção da integridade do banco de dados e execução de código indesejado, invalidando a confiabilidade do sistema. | Aplicar validação rigorosa de entradas em todas as rotas do backend. Utilizar ORM/Query Builders para prevenir SQL Injection e sanitizar retornos no frontend para evitar XSS. |
-| **R**epudiation (Repúdio) | Um usuário (ou invasor) realiza uma ação crítica (ex: excluir um documento ou usuário) e nega ter feito isso, pois o sistema não rastreia a autoria. | **Impacto Médio (6/10):** Dificulta a auditoria, a responsabilização e a resolução de incidentes internos. | Implementar logs de auditoria para ações de escrita, alteração e deleção. Garantir que os logs identifiquem a ação, o ID do usuário, data/hora, sem expor documentos ou dados sensíveis em logs. |
-| **I**nformation Disclosure (Divulgação de Informações) | Exposição de dados de saúde, acadêmicos ou documentos sensíveis por meio de endpoints desprotegidos ou mensagens de erro verbosas. | **Impacto Crítico (10/10):** Violação direta da LGPD, exposição de dados sensíveis da instituição e dos usuários, acarretando sanções legais e quebra de confiança. | Implementar autorização baseada em perfil para acesso a dados sensíveis. Omitir *stack traces* técnicos do backend nas respostas ao cliente, adotando cuidado rigoroso com mensagens de erro. |
-| **D**enial of Service (Negação de Serviço) | Sobrecarga intencional dos recursos da infraestrutura (VM ou contêineres) enviando requisições em massa, tornando o sistema indisponível. | **Impacto Alto (7/10):** Indisponibilidade total da plataforma, impedindo os stakeholders de utilizarem o software real. | Configurar limites de requisição (Rate Limiting) no backend ou no proxy reverso. Garantir a segregação de recursos nos contêineres Docker para evitar que um serviço derrube o servidor inteiro. |
-| **E**levation of Privilege (Elevação de Privilégio) | Um usuário comum explora brechas na autorização da API para obter acessos de perfil administrativo ou acessar dados de terceiros. | **Impacto Crítico (9/10):** Controle total sobre a base de usuários e regras de negócio, burlando restrições e controles de acesso por perfil. | Centralizar a verificação de permissões (RBAC - Role-Based Access Control) no backend de forma mandatória em todos os endpoints, sem depender do frontend para bloquear ações restritas. |
+| **A01 — Broken Access Control** | Acesso a hortas de outros usuários, alteração de IDs e uso indevido de papéis | Autorização no backend por recurso, vínculo entre usuário e horta e testes contra IDOR/BOLA | Pendente |
+| **A02 — Security Misconfiguration** | Credenciais padrão, portas expostas, CORS permissivo, Actuator e configuração por ambiente | Segredos fora do Git, portas mínimas, CORS explícito, HTTPS e revisão do Compose | Parcial |
+| **A03 — Software Supply Chain Failures** | Dependências Maven/npm, imagens Docker e artefatos publicados | Lockfiles, Dependabot configurado, análise de dependências e origem confiável das imagens | Pendente |
+| **A04 — Cryptographic Failures** | Proteção de senhas, JWT_SECRET, HTTPS e dados persistidos | BCrypt, segredo JWT forte por ambiente, HTTPS e política de retenção | Parcial |
+| **A05 — Injection** | Payloads malformados, SQL/JPQL injection e conteúdo não confiável no frontend | Bean Validation, consultas parametrizadas, encoding de saída e testes negativos | Parcial |
+| **A06 — Insecure Design** | Fluxos de offline-first, sincronização, perdas, exclusão e permissões sem regras definidas | Threat modeling, critérios de abuso, conflitos de sincronização e revisão de requisitos | Pendente |
+| **A07 — Authentication Failures** | Brute force, recuperação de senha, confirmação de e-mail, MFA e expiração de sessão | Login JWT e BCrypt já existentes; rate limiting, recuperação e MFA ainda pendentes | Parcial |
+| **A08 — Software or Data Integrity Failures** | Atualizações, migrações, downloads e publicação de imagens sem validação | Artefatos versionados, checks de integridade, revisão e origem confiável | Pendente |
+| **A09 — Security Logging and Alerting Failures** | Ausência de auditoria ou registros insuficientes de ações críticas | Logs sem segredos, eventos de autenticação e auditoria de alterações | Pendente |
+| **A10 — Mishandling of Exceptional Conditions** | Stack traces expostos, entradas inválidas, falhas de sincronização e consumo excessivo de recursos | Tratamento global de erros, respostas seguras, limites de payload e comportamento fail-safe | Parcial |
+
+### 6.1. Critério de atualização
+
+Cada nova funcionalidade que trate autenticação, autorização, dados pessoais, uploads, sincronização ou publicação deve indicar:
+
+- categoria STRIDE relacionada;
+- notas DREAD ou justificativa de risco;
+- categoria OWASP correspondente;
+- controle implementado;
+- teste ou evidência de validação;
+- risco residual e responsável pelo acompanhamento.
+
+## 7. Referências
+
+- [OWASP Top 10:2025](https://top10.owasp.org/2025/)
+- [OWASP Top 10 — página do projeto](https://owasp.org/projects/Top-Ten)
+- [Guia de Boas Práticas de Desenvolvimento Seguro](Guia-de-Boas-Práticas-de-Desenvolvimento-Seguro)
