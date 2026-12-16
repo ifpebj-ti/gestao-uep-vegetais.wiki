@@ -1,98 +1,21 @@
 # Guia de Boas Práticas de Desenvolvimento Seguro
 
-> **Status:** guia inicial  
-> **Escopo:** código, infraestrutura local, revisão de mudanças e tratamento de dados  
-> **Última revisão:** 29/09/2026
+> Revisto em 15/12/2026. Detalhes canônicos: [`docs/security-hardening.md`](https://github.com/ifpebj-ti/gestao-uep-vegetais/blob/main/docs/security-hardening.md), [`docs/security-scanning.md`](https://github.com/ifpebj-ti/gestao-uep-vegetais/blob/main/docs/security-scanning.md) e [`docs/security-privacy-lgpd.md`](https://github.com/ifpebj-ti/gestao-uep-vegetais/blob/main/docs/security-privacy-lgpd.md).
 
-Este guia define práticas mínimas para desenvolver, revisar e publicar o Terrarium com segurança. Ele complementa a [Modelagem de Ameaças](Modelagem-de-Ameacas) e deve ser revisado quando a arquitetura ou os dados tratados mudarem.
+## Regras para contribuições
 
-## 1. Princípios
+1. Validar autenticação e autorização no backend; nunca confiar no papel, UEP ou estado informado pelo navegador.
+2. Manter CSRF para operações mutáveis, CORS em origens autorizadas e cabeçalhos de segurança.
+3. Não registrar senha, token, cookie, payload pessoal, segredo de MFA ou credencial em logs, testes públicos ou documentação.
+4. Usar migrations revisáveis e testar persistência/autorização com casos permitidos e negados.
+5. Manter `.env`, dumps e dados reais fora do Git; usar fixtures sintéticas.
+6. Corrigir findings de CodeQL, Semgrep, ZAP, Trivy e Dependabot por mudanças rastreáveis; não desabilitar gates para esconder falhas.
+7. Atualizar documentação quando contratos, variáveis, controles ou limitações mudarem.
 
-- aplicar segurança desde o levantamento da Issue;
-- seguir o princípio do menor privilégio;
-- validar toda entrada no backend;
-- não confiar em bloqueios feitos somente no frontend;
-- não versionar segredos, tokens, senhas ou dados pessoais;
-- manter mudanças rastreáveis por Issue e Pull Request;
-- documentar controles implementados e controles ainda planejados.
+## Testes e revisão
 
-## 2. Controles já identificados
+Execute lint, testes, cobertura e builds indicados em [Estratégia de Testes](Estrategia-de-Testes). PRs devem usar o template, apontar uma Issue relacionada e apresentar resultados/limitações da validação.
 
-| Controle | Evidência | Observação |
-| :--- | :--- | :--- |
-| Senhas com hash | BCryptPasswordEncoder | Implementado no backend |
-| Autenticação stateless | Spring Security + JWT | Implementado inicialmente |
-| Execução sem root | backend/Dockerfile | Usa o usuário appuser |
-| Variáveis de ambiente | .env.example e .gitignore | Não preencher com segredos reais |
-| Imagens multi-stage | Dockerfiles | Revisar imagens antes de publicar |
-| Healthcheck | Docker Compose e Actuator | Não substitui autenticação/autorização |
-| Revisão de mudanças | Templates de Issue e Pull Request | Deve ser aplicado em todas as alterações |
+## Modelo de ameaças
 
-## 3. Regras de implementação
-
-### 3.1. Entrada e autorização
-
-- validar formato, tamanho, tipo e limites no servidor;
-- usar DTOs e Bean Validation nas requisições;
-- verificar autorização no backend para cada recurso;
-- impedir acesso a recursos de outro usuário, inclusive quando IDs forem alterados;
-- usar consultas parametrizadas ou os mecanismos seguros do JPA;
-- retornar mensagens genéricas sem expor stack trace, SQL ou detalhes internos.
-
-### 3.2. Autenticação e sessão
-
-- armazenar senhas somente com algoritmo de hash adaptativo;
-- manter o JWT_SECRET fora do Git e usar um valor diferente por ambiente;
-- definir expiração, rotação e estratégia de revogação dos tokens;
-- não armazenar tokens de longa duração no localStorage sem avaliação de risco;
-- limitar tentativas de login e endpoints sensíveis quando essa proteção for implementada;
-- nunca aceitar do cliente um papel administrativo sem uma regra de autorização independente.
-
-### 3.3. Segredos, logs e privacidade
-
-- não versionar .env, chaves privadas, tokens, dumps ou logs;
-- não registrar senha, token, cookie ou conteúdo sensível nos logs;
-- mascarar identificadores pessoais quando necessário;
-- coletar somente os dados necessários para a finalidade do sistema;
-- definir retenção e descarte para dados de negócio, cache e backups;
-- usar HTTPS fora do ambiente local;
-- restringir portas, volumes, rede Docker e acesso ao banco.
-
-## 4. Fluxo seguro de trabalho
-
-Antes de abrir uma Pull Request, a pessoa responsável deve:
-
-1. relacionar a mudança a uma Issue;
-2. descrever critérios de aceite e impactos de segurança;
-3. verificar se a mudança trata dados pessoais, credenciais ou permissões;
-4. executar os testes e o build disponíveis para a stack;
-5. revisar o diff procurando segredos e dados sensíveis;
-6. atualizar a documentação e o .env.example quando houver nova configuração;
-7. registrar limitações ou controles ainda não implementados.
-
-O revisor deve confirmar entrada validada, autorização no backend, tratamento seguro de erros, ausência de segredos e cobertura dos casos de falha.
-
-## 5. Pendências de segurança
-
-As seguintes medidas ainda precisam ser implementadas ou validadas:
-
-- rate limiting para login e endpoints sensíveis;
-- recuperação e confirmação de e-mail;
-- MFA/2FA, se permanecer no escopo;
-- logs de auditoria para alterações críticas;
-- headers de segurança e CORS explícito;
-- política de retenção e restauração de backups;
-- configuração completa do Dependabot para Maven, npm, Docker e GitHub Actions;
-- testes automatizados de autenticação, autorização e acesso indevido.
-
-## 6. Incidentes
-
-Ao identificar um segredo exposto ou vulnerabilidade:
-
-1. não publicar detalhes exploráveis em uma Issue pública;
-2. comunicar a equipe por canal privado;
-3. revogar ou rotacionar a credencial comprometida;
-4. preservar as evidências necessárias;
-5. corrigir, testar e revisar a mudança;
-6. registrar a causa e as ações preventivas após a contenção.
-
+Consulte [Modelagem de Ameaças](Modelagem-de-Ameacas). Os riscos prioritários incluem uso indevido de sessão, acesso cruzado entre perfis/UEPs, exposição de dados pessoais, comprometimento de segredos, dependências/imagens vulneráveis e abuso de ferramentas operacionais com acesso ao socket Docker.

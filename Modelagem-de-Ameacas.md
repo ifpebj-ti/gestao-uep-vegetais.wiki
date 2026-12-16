@@ -1,8 +1,8 @@
 # Modelagem de Ameaças — STRIDE, DREAD e OWASP Top 10
 
-> **Status:** análise inicial  
+> **Status:** análise em evolução; consultar controles e riscos residuais abaixo
 > **Metodologias:** STRIDE e DREAD  
-> **Última revisão:** 29/09/2026
+> **Última revisão:** 15/12/2026
 
 Este documento registra os principais riscos de segurança conhecidos para o Terrarium. As mitigações classificadas como planejadas não devem ser tratadas como controles já implementados.
 
@@ -47,45 +47,46 @@ OWASP   -> classe de risco e controles recomendados
 
 | Categoria | Ameaça | Risco inicial | Mitigação | Situação |
 | :--- | :--- | :--- | :--- | :--- |
-| Spoofing | Uso de credenciais ou tokens roubados | Alto | BCrypt, expiração de token, HTTPS, proteção contra tentativas repetidas | Parcial |
-| Tampering | Alteração de IDs, payloads ou dados de terceiros | Crítico | Bean Validation, autorização por recurso, consultas seguras e testes de IDOR/BOLA | Pendente |
-| Repudiation | Ação crítica sem autoria rastreável | Médio | Logs de auditoria com usuário, data, ação e recurso | Pendente |
-| Information Disclosure | Erros verbosos ou endpoints sem autorização | Crítico | Respostas genéricas, autorização no backend e revisão de logs | Parcial |
-| Denial of Service | Muitas requisições ou payloads excessivos | Alto | Rate limiting, limites de payload e proteção no proxy | Pendente |
-| Elevation of Privilege | Usuário comum obtém privilégios administrativos | Crítico | RBAC no backend e nunca aceitar papel privilegiado diretamente do cliente | Parcial |
+| Spoofing | Uso de credenciais ou tokens roubados | Alto | BCrypt, Google OAuth validado no backend, MFA configurável, rate limit e controle de sessão | Mitigado parcialmente; manter revisão de sessão e recuperação |
+| Tampering | Alteração de IDs, payloads ou dados de terceiros | Crítico | Validação, autorização por recurso/UEP, consultas parametrizadas e testes de integração | Mitigado em rotas cobertas; testar novos recursos |
+| Repudiation | Ação crítica sem autoria rastreável | Médio | Eventos de auditoria e histórico de fichas com ator/data conforme fluxo | Parcial; retenção depende de configuração |
+| Information Disclosure | Erros verbosos ou endpoints sem autorização | Crítico | Autorização no backend, CORS/CSRF, headers, logs sanitizados e varreduras | Mitigado parcialmente; monitorar findings e rotas novas |
+| Denial of Service | Muitas requisições ou payloads excessivos | Alto | Rate limiting e limites de aplicação/proxy; thresholds de carga no ambiente descartável | Parcial; k6 não é teste de saturação |
+| Elevation of Privilege | Usuário comum obtém privilégios administrativos | Crítico | RBAC no backend, vínculos UEP e testes de fronteira; papel não confiado do cliente | Mitigado nas rotas cobertas; revisão contínua |
 
 ## 4. Evidências do estado atual
 
-- o backend utiliza BCrypt para proteger senhas;
-- a autenticação utiliza JWT com expiração configurada no serviço de tokens;
-- a aplicação possui papéis ADMIN e USUARIO;
-- o ambiente Docker executa o backend com usuário sem privilégios de root;
-- ainda não há evidência de rate limiting, auditoria, MFA, recuperação de senha ou confirmação de e-mail;
-- a configuração do cadastro deve ser revisada para garantir que o papel do usuário não possa ser escolhido livremente pelo cliente.
+- o backend utiliza BCrypt para hashes de senha e valida identidade Google no servidor;
+- a sessão é validada no servidor, com controle de status/versão e revogação;
+- a aplicação diferencia ADMIN, PROFESSOR e ALUNO e aplica autorização conforme UEP/relacionamento;
+- existem MFA, confirmação de e-mail, convites e rate limiting em fluxos aplicáveis; verifique implementação e configuração antes de assumir ativação universal;
+- há histórico de alterações de ficha e auditoria administrativa; expurgo automático só é ativado com `app.audit.retention-days` maior que zero;
+- CI contém testes unitários/integração e workflows CodeQL, Semgrep, ZAP e Trivy;
+- observabilidade e Dockge são opcionais; Dockge tem acesso ao socket Docker e, portanto, requer restrição a administradores.
+
+O estado detalhado dos controles e as lacunas de privacidade estão em [Segurança, Privacidade e LGPD](Seguranca-Privacidade-e-LGPD) e nos documentos canônicos `docs/security-hardening.md`, `docs/security-scanning.md` e `docs/security-privacy-lgpd.md`.
 
 ## 5. Próximas ações
 
-1. registrar as notas DREAD detalhadas para cada ameaça;
-2. testar autenticação, autorização e acesso a recursos de outros usuários;
-3. definir política de logs e auditoria;
-4. implementar rate limiting para login e endpoints sensíveis;
-5. revisar CORS, headers, HTTPS e armazenamento de tokens;
-6. avaliar os dados tratados segundo finalidade, retenção e direitos da LGPD;
-7. atualizar esta página após cada mudança relevante de arquitetura ou autenticação.
+1. registrar notas DREAD detalhadas em ameaças priorizadas;
+2. ampliar testes de autorização e acesso cruzado em cada novo recurso;
+3. definir formalmente retenção, bases legais e atendimento a titulares com o controlador/encarregado;
+4. verificar findings dos workflows e atualizar dependências/imagens;
+5. revalidar os controles e o risco residual após mudanças de arquitetura.
 
 ## 6. Mapeamento para o OWASP Top 10:2025
 
 | OWASP | Aplicação no Terrarium | Controles ou evidências | Situação |
 | :--- | :--- | :--- | :--- |
-| **A01 — Broken Access Control** | Acesso a hortas de outros usuários, alteração de IDs e uso indevido de papéis | Autorização no backend por recurso, vínculo entre usuário e horta e testes contra IDOR/BOLA | Pendente |
-| **A02 — Security Misconfiguration** | Credenciais padrão, portas expostas, CORS permissivo, Actuator e configuração por ambiente | Segredos fora do Git, portas mínimas, CORS explícito, HTTPS e revisão do Compose | Parcial |
-| **A03 — Software Supply Chain Failures** | Dependências Maven/npm, imagens Docker e artefatos publicados | Lockfiles, Dependabot configurado, análise de dependências e origem confiável das imagens | Pendente |
+| **A01 — Broken Access Control** | Acesso a hortas de outros usuários, alteração de IDs e uso indevido de papéis | Autorização no backend por recurso/UEP e testes de integração/fronteira | Controles implementados nas rotas cobertas; risco residual requer testes contínuos |
+| **A02 — Security Misconfiguration** | Segredos, portas expostas, CORS, Actuator e configuração por ambiente | Segredos fora do Git, CORS explícito, headers, Compose e overlays restritos | Parcial; validar configuração de cada ambiente |
+| **A03 — Software Supply Chain Failures** | Dependências Maven/npm, imagens Docker e artefatos publicados | Dependabot, CodeQL, Semgrep, Trivy, lockfiles e release workflow | Parcial; manter atualização e triagem de findings |
 | **A04 — Cryptographic Failures** | Proteção de senhas, JWT_SECRET, HTTPS e dados persistidos | BCrypt, segredo JWT forte por ambiente, HTTPS e política de retenção | Parcial |
 | **A05 — Injection** | Payloads malformados, SQL/JPQL injection e conteúdo não confiável no frontend | Bean Validation, consultas parametrizadas, encoding de saída e testes negativos | Parcial |
 | **A06 — Insecure Design** | Fluxos de offline-first, sincronização, perdas, exclusão e permissões sem regras definidas | Threat modeling, critérios de abuso, conflitos de sincronização e revisão de requisitos | Pendente |
-| **A07 — Authentication Failures** | Brute force, recuperação de senha, confirmação de e-mail, MFA e expiração de sessão | Login JWT e BCrypt já existentes; rate limiting, recuperação e MFA ainda pendentes | Parcial |
+| **A07 — Authentication Failures** | Brute force, recuperação, confirmação de e-mail, MFA e expiração de sessão | OAuth institucional validado no backend, BCrypt, MFA e rate limiting nos fluxos aplicáveis, controle de sessão | Parcial; ativação/configuração e recuperação exigem validação por ambiente |
 | **A08 — Software or Data Integrity Failures** | Atualizações, migrações, downloads e publicação de imagens sem validação | Artefatos versionados, checks de integridade, revisão e origem confiável | Pendente |
-| **A09 — Security Logging and Alerting Failures** | Ausência de auditoria ou registros insuficientes de ações críticas | Logs sem segredos, eventos de autenticação e auditoria de alterações | Pendente |
+| **A09 — Security Logging and Alerting Failures** | Auditoria insuficiente ou informação sensível em logs | Auditoria administrativa, histórico de ficha e observabilidade opcional sem payloads/segredos | Parcial; retenção de auditoria padrão inativa até configuração explícita |
 | **A10 — Mishandling of Exceptional Conditions** | Stack traces expostos, entradas inválidas, falhas de sincronização e consumo excessivo de recursos | Tratamento global de erros, respostas seguras, limites de payload e comportamento fail-safe | Parcial |
 
 ### 6.1. Critério de atualização
@@ -107,7 +108,7 @@ Cada nova funcionalidade que trate autenticação, autorização, dados pessoais
 
 ## 8. Modelo visual no Threat Dragon
 
-O modelo importável combina o sistema atual com as funcionalidades planejadas de motor agronômico, calendário/Kanban, relatórios, ajuste por perdas, notificações por e-mail e OAuth. Os itens planejados aparecem identificados no diagrama e não devem ser interpretados como implementados. O escopo visual não inclui offline-first.
+O modelo importável combina o sistema atual com funcionalidades planejadas de motor agronômico, calendário/Kanban, relatórios, ajuste por perdas e notificações por e-mail. Itens planejados aparecem identificados no diagrama e não devem ser interpretados como implementados. O login institucional com Google já é validado pelo backend; a integração com provedor externo continua sendo uma dependência e deve ser entendida conforme o fluxo efetivamente representado. O escopo visual não inclui offline-first.
 
 O arquivo está disponível em:
 
@@ -127,6 +128,6 @@ O arquivo deve ser aberto no OWASP Threat Dragon 2.x. As ameaças permanecem com
 | Centro | Frontend/Nginx, middleware, API e autenticação | Caminho principal de entrada, validação e processamento. |
 | Centro inferior | Motor agronômico, calendário/Kanban, relatórios e ajuste por perdas | Funcionalidades planejadas; devem ser tratadas como futuras até haver implementação e evidência. |
 | Direita | PostgreSQL, arquivos e logs/auditoria | Persistência, documentos gerados e rastreabilidade operacional. |
-| Parte superior | E-mail e provedor OAuth/Google | Integrações externas; OAuth está explicitamente marcado como planejado. |
+| Parte superior | E-mail e provedor Google | Integrações externas; autenticação institucional Google está implementada, enquanto outras notificações/fluxos devem ser tratados conforme a legenda de planejado no modelo. |
 
 As setas identificam o protocolo ou o objetivo do fluxo. As linhas vermelhas e os elementos sinalizados pelo Threat Dragon indicam ameaças ainda abertas, não necessariamente vulnerabilidades já confirmadas.
